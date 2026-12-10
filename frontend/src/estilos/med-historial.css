@@ -1,0 +1,390 @@
+/* Estilo original: historialMedico.css */
+.pg-med-historial .historial-card,
+.pg-med-historial .detail-card {
+	background: var(--bg-panel);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	padding: 1.6rem;
+	box-shadow: var(--shadow-card);
+	border-top: 3px solid var(--clinical);
+}
+
+.pg-med-historial .historial-card h3 {
+	font-family: var(--font-display);
+	color: var(--text-primary);
+	margin-bottom: 1.1rem;
+	font-size: 1.05rem;
+}
+
+.pg-med-historial .historial-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.pg-med-historial .historial-table th {
+	background: var(--bg-elevated);
+	color: var(--text-muted);
+	text-align: left;
+	padding: .85rem;
+	font-weight: 600;
+	font-size: .76rem;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+	font-family: var(--font-display);
+	border-bottom: 1px solid var(--border);
+}
+
+.pg-med-historial .historial-table td {
+	padding: .85rem;
+	border-bottom: 1px solid var(--border-soft);
+	color: var(--text-primary);
+	font-size: .88rem;
+}
+
+.pg-med-historial .historial-table tbody tr:hover td {
+	background: var(--bg-elevated);
+}
+
+.pg-med-historial .badge-count,
+.pg-med-historial .badge-green {
+	background: var(--success-soft);
+	color: #6ee7b7;
+	padding: .35rem .65rem;
+	border-radius: var(--radius-sm);
+	font-weight: 700;
+	font-size: .78rem;
+}
+
+.pg-med-historial .btn-detail,
+.pg-med-historial .btn-back,
+.pg-med-historial .btn-save {
+	border: none;
+	border-radius: var(--radius-sm);
+	padding: .65rem 1.1rem;
+	font-weight: 600;
+	font-family: var(--font-body);
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	gap: .45rem;
+	cursor: pointer;
+	transition: filter .2s ease, transform .15s ease;
+}
+
+.pg-med-historial .btn-detail:hover,
+.pg-med-historial .btn-back:hover,
+.pg-med-historial .btn-save:hover {
+	filter: brightness(1.1);
+}
+
+.pg-med-historial .btn-detail:active,
+.pg-med-historial .btn-back:active,
+.pg-med-historial .btn-save:active {
+	transform: scale(.97);
+}
+
+.pg-med-historial .btn-detail {
+	background: var(--accent);
+	color: white;
+}
+
+.pg-med-historial .btn-back {
+	background: var(--bg-elevated);
+	color: var(--text-primary);
+	border: 1px solid var(--border);
+	margin-top: 1.1rem;
+}
+
+.pg-med-historial .btn-save {
+	background: var(--clinical);
+	color: white;
+}
+
+.pg-med-historial .empty-card {
+	text-align: center;
+	padding: 2.2rem;
+	color: var(--text-muted);
+}
+
+.pg-med-historial .patient-box {
+	background: linear-gradient(135deg, rgba(20, 184, 166, 0.08), rgba(59, 130, 246, 0.06));
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	padding: 1.2rem 1.4rem;
+	margin-bottom: 1.4rem;
+}
+
+.pg-med-historial .patient-box h3 {
+	font-family: var(--font-display);
+	color: var(--text-primary);
+	margin-bottom: .6rem;
+	font-size: 1.05rem;
+}
+
+.pg-med-historial .patient-box p {
+	color: var(--text-muted);
+	margin: .4rem 0;
+	font-size: .87rem;
+}
+
+.pg-med-historial .form-section {
+	background: var(--bg-elevated);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	padding: 1.4rem;
+	margin-bottom: 1.3rem;
+}
+
+.pg-med-historial .form-section h3 {
+	font-family: var(--font-display);
+	color: var(--text-primary);
+	margin-bottom: 1.1rem;
+	font-size: 1rem;
+	font-weight: 600;
+	letter-spacing: 0;
+}
+
+.pg-med-historial .form-section h3 i {
+	color: var(--accent);
+	margin-right: .5rem;
+}
+
+.pg-med-historial .form-group {
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 1rem;
+}
+
+.pg-med-historial .form-group label {
+	font-weight: 600;
+	color: var(--text-muted);
+	margin-bottom: .45rem;
+	font-size: .8rem;
+}
+
+.pg-med-historial .form-group input,
+.pg-med-historial .form-group textarea {
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	padding: .75rem .9rem;
+	outline: none;
+	background: var(--bg-input);
+	color: var(--text-primary);
+	font-family: var(--font-body);
+	font-size: .9rem;
+	transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.pg-med-historial .form-group input:focus,
+.pg-med-historial .form-group textarea:focus {
+	border-color: var(--clinical);
+	box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
+}
+
+.pg-med-historial .form-group textarea {
+	min-height: 90px;
+	resize: vertical;
+}
+
+.pg-med-historial .form-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 1.1rem;
+}
+
+.pg-med-historial .receta-edit {
+	background: var(--bg-input);
+	border: 1px solid var(--border);
+	border-left: 3px solid var(--accent);
+	border-radius: var(--radius-md);
+	padding: 1.1rem;
+	margin-bottom: 1rem;
+	box-shadow: var(--shadow-card);
+}
+
+.pg-med-historial .actions {
+	display: flex;
+	gap: .75rem;
+	align-items: center;
+	margin-top: 1.4rem;
+	padding-top: 1.1rem;
+	border-top: 1px solid var(--border);
+}
+
+.pg-med-historial .modal-overlay {
+	display: none;
+	position: fixed;
+	inset: 0;
+	background: rgba(5, 7, 11, .75);
+	align-items: center;
+	justify-content: center;
+	z-index: 9999;
+}
+
+.pg-med-historial .modal-box {
+	background: var(--bg-panel);
+	border: 1px solid var(--border);
+	width: 390px;
+	border-radius: var(--radius-lg);
+	padding: 1.8rem;
+	text-align: center;
+	box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.65);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.pg-med-historial .modal-overlay[style*="flex"] .modal-box {
+		animation: med-historial-modal-pop .3s cubic-bezier(.16, 1, .3, 1) both;
+	}
+}
+
+@keyframes med-historial-modal-pop {
+	from {
+		opacity: 0;
+		transform: scale(.95) translateY(8px);
+	}
+
+	to {
+		opacity: 1;
+		transform: scale(1) translateY(0);
+	}
+}
+
+.pg-med-historial .modal-icon {
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: var(--success-soft);
+	color: #6ee7b7;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0 auto .9rem;
+	font-size: 1.4rem;
+}
+
+.pg-med-historial .modal-box h3 {
+	font-family: var(--font-display);
+	color: var(--text-primary);
+	font-size: 1.2rem;
+	margin-bottom: .5rem;
+}
+
+.pg-med-historial .modal-box p {
+	color: var(--text-muted);
+	font-size: .88rem;
+	margin-bottom: 1.3rem;
+}
+
+.pg-med-historial .modal-actions {
+	display: flex;
+	justify-content: center;
+	gap: .75rem;
+}
+
+.pg-med-historial .btn-modal-confirm,
+.pg-med-historial .btn-modal-cancel {
+	border: none;
+	border-radius: var(--radius-sm);
+	padding: .7rem 1.1rem;
+	font-weight: 600;
+	font-family: var(--font-body);
+	cursor: pointer;
+	transition: filter .2s ease;
+}
+
+.pg-med-historial .btn-modal-confirm:hover,
+.pg-med-historial .btn-modal-cancel:hover {
+	filter: brightness(1.1);
+}
+
+.pg-med-historial .btn-modal-confirm {
+	background: var(--clinical);
+	color: white;
+}
+
+.pg-med-historial .btn-modal-cancel {
+	background: var(--bg-elevated);
+	color: var(--text-primary);
+	border: 1px solid var(--border);
+}
+
+.pg-med-historial .detail-card .form-section {
+	background: var(--bg-elevated);
+}
+
+.pg-med-historial .detail-card .form-section h3 {
+	font-size: 1.05rem;
+	font-weight: 600;
+	color: var(--text-primary);
+	margin-bottom: 1.2rem;
+}
+
+.pg-med-historial .detail-card .form-section h3 i {
+	color: var(--accent);
+	margin-right: .5rem;
+}
+
+.pg-med-historial .detail-card .form-group label {
+	font-size: .8rem;
+	font-weight: 600;
+	color: var(--text-muted);
+}
+
+.pg-med-historial .detail-card .form-group input,
+.pg-med-historial .detail-card .form-group textarea {
+	font-family: var(--font-body);
+	font-size: .9rem;
+	color: var(--text-primary);
+	background: var(--bg-input);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	padding: .85rem 1rem;
+	transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.pg-med-historial .detail-card .form-group textarea {
+	min-height: 110px;
+	resize: vertical;
+}
+
+.pg-med-historial .detail-card .form-group input:focus,
+.pg-med-historial .detail-card .form-group textarea:focus {
+	border-color: var(--clinical);
+	box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.pg-med-historial .historial-card {
+		opacity: 0;
+		animation: med-inicio-rise-in .5s ease .2s both;
+	}
+
+	.pg-med-historial .detail-card {
+		opacity: 0;
+		animation: med-inicio-rise-in .5s ease .2s both;
+	}
+
+	.pg-med-historial .patient-box {
+		opacity: 0;
+		animation: med-inicio-rise-in .45s ease .26s both;
+	}
+
+	.pg-med-historial .form-section {
+		opacity: 0;
+		animation: med-inicio-rise-in .45s ease both;
+	}
+
+	.pg-med-historial .detail-card .form-section:nth-of-type(1) {
+		animation-delay: .3s;
+	}
+
+	.pg-med-historial .detail-card .form-section:nth-of-type(2) {
+		animation-delay: .36s;
+	}
+}
+
+@media (max-width: 800px) {
+	.pg-med-historial .form-grid {
+		grid-template-columns: 1fr;
+	}
+}

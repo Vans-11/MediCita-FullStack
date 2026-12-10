@@ -1,0 +1,209 @@
+/* Estilo original: agendaMedico.css */
+.pg-med-agenda .agenda-filter-box {
+	display: grid;
+	grid-template-columns: 1fr 190px 210px;
+	gap: 14px;
+	margin: 1.1rem 0 1.4rem;
+}
+
+.pg-med-agenda .search-wrap {
+	position: relative;
+}
+
+.pg-med-agenda .search-wrap i {
+	position: absolute;
+	top: 50%;
+	left: 14px;
+	transform: translateY(-50%);
+	color: var(--text-faint);
+}
+
+.pg-med-agenda .search-wrap input,
+.pg-med-agenda .agenda-filter-box select {
+	width: 100%;
+	height: 44px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	padding: 0 14px;
+	background: var(--bg-input);
+	outline: none;
+	font-weight: 500;
+	font-family: var(--font-body);
+	color: var(--text-primary);
+	transition: border-color .2s ease;
+}
+
+.pg-med-agenda .search-wrap input:focus,
+.pg-med-agenda .agenda-filter-box select:focus {
+	border-color: var(--accent);
+}
+
+.pg-med-agenda .search-wrap input {
+	padding-left: 42px;
+}
+
+.pg-med-agenda .agenda-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+	gap: 1.1rem;
+	margin-top: .9rem;
+}
+
+.pg-med-agenda .agenda-card {
+	background: var(--bg-panel);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	padding: 1.3rem;
+	box-shadow: var(--shadow-card);
+	border-top: 3px solid var(--accent);
+	transition: transform .2s ease;
+}
+
+.pg-med-agenda .agenda-card:hover {
+	transform: translateY(-2px);
+}
+
+.pg-med-agenda .agenda-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: .75rem;
+	margin-bottom: .9rem;
+}
+
+.pg-med-agenda .agenda-header h3 {
+	font-family: var(--font-display);
+	color: var(--text-primary);
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+.pg-med-agenda .agenda-header h3 i {
+	color: var(--clinical);
+	margin-right: .4rem;
+}
+
+.pg-med-agenda .badge {
+	padding: .35rem .6rem;
+	border-radius: var(--radius-sm);
+	font-size: .7rem;
+	font-weight: 700;
+	letter-spacing: .03em;
+	white-space: nowrap;
+}
+
+.pg-med-agenda .badge-green {
+	background: var(--success-soft);
+	color: #6ee7b7;
+}
+
+.pg-med-agenda .badge-red {
+	background: var(--danger-soft);
+	color: #fca5a5;
+}
+
+.pg-med-agenda .badge-gray {
+	background: var(--bg-elevated);
+	color: var(--text-muted);
+	border: 1px solid var(--border);
+}
+
+.pg-med-agenda .agenda-info p {
+	margin: .55rem 0;
+	color: var(--text-muted);
+	font-size: .85rem;
+}
+
+.pg-med-agenda .agenda-info i {
+	color: var(--clinical);
+	margin-right: .4rem;
+}
+
+.pg-med-agenda .agenda-info b {
+	color: var(--text-primary);
+	font-weight: 600;
+}
+
+.pg-med-agenda .empty-card {
+	background: var(--bg-panel);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	padding: 2.4rem;
+	box-shadow: var(--shadow-card);
+	border-top: 3px solid var(--accent);
+	text-align: center;
+	max-width: 540px;
+	margin: 2.2rem auto;
+}
+
+.pg-med-agenda .empty-icon {
+	width: 60px;
+	height: 60px;
+	background: rgba(59, 130, 246, 0.12);
+	color: var(--accent);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0 auto 1rem;
+	font-size: 1.6rem;
+}
+
+.pg-med-agenda .empty-card h3 {
+	font-family: var(--font-display);
+	font-size: 1.2rem;
+	color: var(--text-primary);
+	margin-bottom: .6rem;
+}
+
+.pg-med-agenda .empty-card p {
+	color: var(--text-muted);
+	margin-bottom: 1.2rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.pg-med-agenda .agenda-filter-box {
+		opacity: 0;
+		animation: med-inicio-rise-in .5s ease .2s both;
+	}
+
+	.pg-med-agenda .agenda-card {
+		opacity: 0;
+		animation: med-inicio-rise-in .45s ease both;
+	}
+
+	.pg-med-agenda .agenda-card:nth-child(1) {
+		animation-delay: .26s;
+	}
+
+	.pg-med-agenda .agenda-card:nth-child(2) {
+		animation-delay: .3s;
+	}
+
+	.pg-med-agenda .agenda-card:nth-child(3) {
+		animation-delay: .34s;
+	}
+
+	.pg-med-agenda .agenda-card:nth-child(4) {
+		animation-delay: .38s;
+	}
+
+	.pg-med-agenda .agenda-card:nth-child(5) {
+		animation-delay: .42s;
+	}
+
+	.pg-med-agenda .agenda-card:nth-child(6) {
+		animation-delay: .46s;
+	}
+
+	.pg-med-agenda .empty-card {
+		opacity: 0;
+		animation: med-inicio-rise-in .5s ease .25s both;
+	}
+}
+
+@media (max-width: 900px) {
+	.pg-med-agenda .agenda-filter-box {
+		grid-template-columns: 1fr;
+	}
+}

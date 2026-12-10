@@ -1,0 +1,150 @@
+/* Estilo original: historialReceta.css */
+.pg-v-historial .fade-in {
+	animation: v-historial-fade-in-up .4s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes v-historial-fade-in-up {
+	from { opacity: 0; transform: translateY(-8px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+.pg-v-historial .hs-section-title {
+	margin-bottom: 1.2rem;
+	font-family: var(--font-display, 'Sora', sans-serif);
+	font-size: 1.35rem;
+	font-weight: 700;
+	color: var(--text-primary, #eef1f6);
+	display: flex;
+	align-items: center;
+	gap: .6rem;
+}
+
+.pg-v-historial .hs-detail-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 1.2rem;
+	background: var(--bg-elevated, #161a23);
+	padding: 1.2rem 1.4rem;
+	border-radius: var(--radius-md, 12px);
+	border: 1px solid var(--border, #1f2430);
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.pg-v-historial .hs-header-info h3 {
+	font-family: var(--font-display, 'Sora', sans-serif);
+	color: var(--text-primary, #eef1f6);
+	margin-bottom: .35rem;
+	font-size: 1.05rem;
+}
+
+.pg-v-historial .hs-header-info p {
+	color: var(--text-muted, #8893a3);
+	font-size: .87rem;
+	margin-bottom: .2rem;
+}
+
+.pg-v-historial .hs-header-info i { color: var(--success, #10b981); margin-right: .35rem; }
+
+.pg-v-historial .btn-volver {
+	background: var(--bg-panel, #11141b);
+	color: var(--text-muted, #8893a3);
+	padding: .65rem 1rem;
+	border-radius: var(--radius-sm, 8px);
+	text-decoration: none;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	transition: border-color .2s ease, color .2s ease;
+	border: 1px solid var(--border, #1f2430);
+}
+
+.pg-v-historial .btn-volver:hover { border-color: var(--accent, #3b82f6); color: var(--text-primary, #eef1f6); }
+
+.pg-v-historial .hs-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.1rem;
+	margin-bottom: 1.5rem;
+}
+
+.pg-v-historial .hs-box {
+	background: var(--bg-panel, #11141b);
+	padding: 1.2rem 1.4rem;
+	border-radius: var(--radius-md, 12px);
+	border: 1px solid var(--border, #1f2430);
+	border-left: 3px solid var(--violet, #8b5cf6);
+}
+
+.pg-v-historial .hs-box.tratamiento { border-left-color: var(--success, #10b981); }
+.pg-v-historial .hs-box.observacion { border-left-color: var(--amber, #f59e0b); }
+
+.pg-v-historial .hs-box h4 {
+	font-family: var(--font-display, 'Sora', sans-serif);
+	color: var(--text-primary, #eef1f6);
+	margin-bottom: .6rem;
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	font-size: .95rem;
+}
+
+.pg-v-historial .hs-box p { color: var(--text-muted, #8893a3); line-height: 1.6; font-size: .92rem; }
+
+.pg-v-historial .hs-recetas-container {
+	background: var(--bg-elevated, #161a23);
+	padding: 1.2rem 1.4rem;
+	border-radius: var(--radius-md, 12px);
+	border: 1px solid var(--border, #1f2430);
+}
+
+.pg-v-historial .hs-recetas-container h4 {
+	font-family: var(--font-display, 'Sora', sans-serif);
+	color: var(--clinical, #14b8a6);
+	margin-bottom: .9rem;
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	font-size: .98rem;
+}
+
+.pg-v-historial .hs-receta-table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+}
+
+.pg-v-historial .hs-receta-table th {
+	background: var(--bg-panel, #11141b);
+	color: var(--text-muted, #8893a3);
+	padding: .75rem .9rem;
+	border-bottom: 1px solid var(--border, #1f2430);
+	font-size: .78rem;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+	font-family: var(--font-display, 'Sora', sans-serif);
+}
+
+.pg-v-historial .hs-receta-table td {
+	padding: .75rem .9rem;
+	color: var(--text-primary, #eef1f6);
+	border-bottom: 1px solid var(--border-soft, #1a1e28);
+	font-size: .88rem;
+}
+
+.pg-v-historial .hs-empty {
+	text-align: center;
+	padding: 1.8rem;
+	color: var(--text-muted, #8893a3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.pg-v-historial .hs-detail-header { opacity: 0; animation: v-historial-fade-in-up .45s ease both; }
+	.pg-v-historial .hs-box { opacity: 0; animation: v-historial-fade-in-up .45s ease both; }
+	.pg-v-historial .hs-box:nth-of-type(1) { animation-delay: .08s; }
+	.pg-v-historial .hs-box:nth-of-type(2) { animation-delay: .13s; }
+	.pg-v-historial .hs-box:nth-of-type(3) { animation-delay: .18s; }
+	.pg-v-historial .hs-recetas-container { opacity: 0; animation: v-historial-fade-in-up .45s ease .22s both; }
+}

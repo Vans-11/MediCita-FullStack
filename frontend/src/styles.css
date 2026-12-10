@@ -1,0 +1,44 @@
+@import './estilos/inicio.css';
+@import './estilos/acceso.css';
+@import './estilos/adm-inicio.css';
+@import './estilos/adm-citas.css';
+@import './estilos/adm-donaciones.css';
+@import './estilos/adm-especialidades.css';
+@import './estilos/adm-finanzas.css';
+@import './estilos/adm-horarios.css';
+@import './estilos/adm-medicos.css';
+@import './estilos/adm-pacientes.css';
+@import './estilos/adm-reportes.css';
+@import './estilos/med-inicio.css';
+@import './estilos/med-citas.css';
+@import './estilos/med-agenda.css';
+@import './estilos/med-ajustes.css';
+@import './estilos/med-atender.css';
+@import './estilos/med-historial.css';
+@import './estilos/med-pacientes.css';
+@import './estilos/med-reconocimientos.css';
+@import './estilos/med-turnos.css';
+@import './estilos/pac-inicio.css';
+@import './estilos/v-donar.css';
+@import './estilos/v-historial.css';
+@import './estilos/v-listado.css';
+@import './estilos/v-citas.css';
+@import './estilos/v-pago.css';
+@import './estilos/v-reservar.css';
+
+html, body { margin: 0; padding: 0; }
+body { background: #0a0d12; min-height: 100vh; }
+app-root, .pagina { display: contents; }
+.aviso { padding: .9rem 1.2rem; border-radius: 10px; margin-bottom: 1.2rem; font-size: .9rem; border-left: 3px solid; }
+.aviso.ok { background: #0f2a20; color: #6ee7b7; border-color: #10b981; }
+.aviso.mal { background: #2a1414; color: #fca5a5; border-color: #ef4444; }
+
+/* Reglas que la portada original tomaba de Bootstrap */
+.pg-inicio .container { width: 100%; padding: 0 12px; box-sizing: border-box; }
+.pg-inicio .text-center { text-align: center; }
+.pg-inicio .btn { display: block; text-decoration: none; text-align: center; border-radius: .6rem; }
+.pg-inicio .d-grid { display: grid; }
+.pg-inicio .gap-3 { gap: 1rem; }
+.pg-inicio h1, .pg-inicio p { margin-top: 0; }
+.pg-inicio hr { opacity: .25; margin: 1rem 0; }
+.pg-acceso .mt-3 { margin-top: 1rem; }

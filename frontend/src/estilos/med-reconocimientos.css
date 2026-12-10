@@ -1,0 +1,152 @@
+/* Estilo original: misReconocimientos.css */
+.pg-med-reconocimientos .total-card {
+	background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(245, 158, 11, 0.06));
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	padding: 1.6rem 1.8rem;
+	box-shadow: var(--shadow-card);
+	border-top: 3px solid #ef4444;
+	display: flex;
+	align-items: center;
+	gap: 1.2rem;
+	margin-bottom: 1.6rem;
+}
+
+.pg-med-reconocimientos .total-icon {
+	width: 58px;
+	height: 58px;
+	border-radius: 50%;
+	background: rgba(239, 68, 68, 0.15);
+	color: #f87171;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.6rem;
+	flex-shrink: 0;
+}
+
+.pg-med-reconocimientos .total-label {
+	color: var(--text-muted);
+	font-size: .85rem;
+}
+
+.pg-med-reconocimientos .total-value {
+	font-family: var(--font-display);
+	font-size: 1.8rem;
+	font-weight: 700;
+	color: var(--text-primary);
+}
+
+.pg-med-reconocimientos .reconocimientos-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 1.1rem;
+}
+
+.pg-med-reconocimientos .reconocimiento-card {
+	background: var(--bg-panel);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	padding: 1.3rem;
+	box-shadow: var(--shadow-card);
+	transition: transform .2s ease;
+}
+
+.pg-med-reconocimientos .reconocimiento-card:hover {
+	transform: translateY(-2px);
+}
+
+.pg-med-reconocimientos .reconocimiento-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: .8rem;
+}
+
+.pg-med-reconocimientos .reconocimiento-monto {
+	font-family: var(--font-display);
+	font-weight: 700;
+	color: var(--success);
+	font-size: 1.1rem;
+}
+
+.pg-med-reconocimientos .reconocimiento-fecha {
+	font-size: .78rem;
+	color: var(--text-muted);
+	display: flex;
+	align-items: center;
+	gap: .35rem;
+}
+
+.pg-med-reconocimientos .reconocimiento-mensaje {
+	color: var(--text-primary);
+	font-size: .9rem;
+	line-height: 1.5;
+	font-style: italic;
+}
+
+.pg-med-reconocimientos .reconocimiento-mensaje i {
+	color: var(--text-faint);
+	margin-right: .4rem;
+}
+
+.pg-med-reconocimientos .empty-card {
+	background: var(--bg-panel);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	padding: 2.4rem;
+	text-align: center;
+	box-shadow: var(--shadow-card);
+	border-top: 3px solid var(--accent);
+}
+
+.pg-med-reconocimientos .empty-card h3 {
+	font-family: var(--font-display);
+	color: var(--text-primary);
+	margin-bottom: .6rem;
+}
+
+.pg-med-reconocimientos .empty-card p {
+	color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.pg-med-reconocimientos .total-card {
+		opacity: 0;
+		animation: med-inicio-rise-in .5s ease .2s both;
+	}
+
+	.pg-med-reconocimientos .reconocimiento-card {
+		opacity: 0;
+		animation: med-inicio-rise-in .45s ease both;
+	}
+
+	.pg-med-reconocimientos .reconocimiento-card:nth-child(1) {
+		animation-delay: .26s;
+	}
+
+	.pg-med-reconocimientos .reconocimiento-card:nth-child(2) {
+		animation-delay: .3s;
+	}
+
+	.pg-med-reconocimientos .reconocimiento-card:nth-child(3) {
+		animation-delay: .34s;
+	}
+
+	.pg-med-reconocimientos .reconocimiento-card:nth-child(4) {
+		animation-delay: .38s;
+	}
+
+	.pg-med-reconocimientos .reconocimiento-card:nth-child(5) {
+		animation-delay: .42s;
+	}
+
+	.pg-med-reconocimientos .reconocimiento-card:nth-child(6) {
+		animation-delay: .46s;
+	}
+
+	.pg-med-reconocimientos .empty-card {
+		opacity: 0;
+		animation: med-inicio-rise-in .5s ease .25s both;
+	}
+}

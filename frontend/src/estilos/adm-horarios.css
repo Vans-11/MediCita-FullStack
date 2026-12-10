@@ -1,0 +1,638 @@
+/* Estilo original: horariosAdmin.css */
+.pg-adm-horarios {
+	--bg-deep: #0a0d12;
+	--bg-panel: #11141b;
+	--bg-elevated: #161a23;
+	--bg-input: #0d1016;
+	--border: #1f2430;
+	--border-soft: #1a1e28;
+	--text-primary: #eef1f6;
+	--text-muted: #8893a3;
+	--text-faint: #5b6373;
+	--accent: #3b82f6;
+	--clinical: #14b8a6;
+	--violet: #8b5cf6;
+	--amber: #f59e0b;
+	--danger: #ef4444;
+	--danger-soft: #2a1414;
+	--success: #10b981;
+	--success-soft: #0f2a20;
+	--radius-sm: 8px;
+	--radius-md: 12px;
+	--radius-lg: 16px;
+	--shadow-card: 0 1px 0 rgba(255, 255, 255, 0.02) inset, 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+	--shadow-pop: 0 16px 40px -14px rgba(0, 0, 0, 0.65);
+	--font-display: 'Sora', sans-serif;
+	--font-body: 'Inter', sans-serif;
+}
+
+.pg-adm-horarios * {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+.pg-adm-horarios {
+	font-family: var(--font-body);
+	background: var(--bg-deep);
+	color: var(--text-primary);
+	display: flex;
+	min-height: 100vh;
+	position: relative;
+	overflow-x: hidden;
+}
+
+.pg-adm-horarios .vitals-field {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	overflow: hidden;
+	background:
+		radial-gradient(ellipse 70% 50% at 20% 0%, rgba(59, 130, 246, 0.06), transparent 60%),
+		radial-gradient(ellipse 60% 50% at 100% 100%, rgba(20, 184, 166, 0.05), transparent 60%);
+}
+
+.pg-adm-horarios .vitals-field svg {
+	position: absolute;
+	bottom: 6%;
+	left: -10%;
+	width: 120%;
+	height: 140px;
+	opacity: 0.5;
+}
+
+.pg-adm-horarios .vitals-field .ekg-line {
+	fill: none;
+	stroke: var(--clinical);
+	stroke-width: 1.4;
+	stroke-linecap: round;
+	stroke-dasharray: 6 2400;
+	animation: adm-horarios-ekg-sweep 14s linear infinite;
+	filter: drop-shadow(0 0 6px rgba(20, 184, 166, 0.35));
+}
+
+.pg-adm-horarios .vitals-field .ekg-line.delay {
+	stroke: var(--accent);
+	animation-delay: 7s;
+	opacity: 0.6;
+	filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.3));
+}
+
+@keyframes adm-horarios-ekg-sweep {
+	0% { stroke-dashoffset: 2400; }
+	100% { stroke-dashoffset: -400; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pg-adm-horarios .vitals-field .ekg-line { animation: none; stroke-dasharray: none; opacity: 0.18; }
+}
+
+/* ---------- Sidebar ---------- */
+.pg-adm-horarios .sidebar {
+	width: 272px;
+	background: var(--bg-panel);
+	border-right: 1px solid var(--border);
+	display: flex;
+	flex-direction: column;
+	padding: 1.5rem 0;
+	position: fixed;
+	height: 100vh;
+	overflow-y: auto;
+	z-index: 10;
+}
+
+.pg-adm-horarios .sb-brand {
+	display: flex;
+	align-items: center;
+	gap: .85rem;
+	padding: .5rem 1.6rem 1.8rem;
+	border-bottom: 1px solid var(--border-soft);
+	margin-bottom: .25rem;
+}
+
+.pg-adm-horarios .sb-brand i {
+	font-size: 1.6rem;
+	color: var(--clinical);
+	width: 38px;
+	height: 38px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(20, 184, 166, 0.1);
+	border-radius: var(--radius-sm);
+}
+
+.pg-adm-horarios .sb-brand span {
+	font-family: var(--font-display);
+	font-size: 1.18rem;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.pg-adm-horarios .sb-user {
+	padding: 1rem 1.2rem;
+	background: var(--bg-elevated);
+	border: 1px solid var(--border);
+	margin: 1rem 1.1rem 0.5rem;
+	border-radius: var(--radius-md);
+}
+
+.pg-adm-horarios .sb-user-name {
+	font-weight: 600;
+	font-size: .92rem;
+	color: var(--text-primary);
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+}
+
+.pg-adm-horarios .sb-user-name i { color: var(--accent); font-size: .85rem; }
+
+.pg-adm-horarios .sb-user-role {
+	font-size: .76rem;
+	color: var(--text-muted);
+	margin-top: .15rem;
+	margin-left: 1.35rem;
+}
+
+.pg-adm-horarios .sb-section {
+	padding: 1.1rem 1.6rem .4rem;
+	font-family: var(--font-display);
+	font-size: .68rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	color: var(--text-faint);
+	letter-spacing: .08em;
+	display: block;
+}
+
+.pg-adm-horarios .sb-item {
+	display: flex;
+	align-items: center;
+	gap: .85rem;
+	padding: .7rem 1.6rem;
+	color: var(--text-muted);
+	text-decoration: none;
+	transition: background .2s ease, color .2s ease, padding-left .2s ease;
+	border-left: 2px solid transparent;
+	font-size: .87rem;
+	font-weight: 500;
+	position: relative;
+	overflow: hidden;
+}
+
+.pg-adm-horarios .sb-item::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 2px;
+	background: var(--accent);
+	transform: scaleY(0);
+	transition: transform .25s ease;
+	transform-origin: center;
+}
+
+.pg-adm-horarios .sb-item:hover {
+	background: var(--bg-elevated);
+	color: var(--text-primary);
+	padding-left: 1.9rem;
+}
+
+.pg-adm-horarios .sb-item:hover::before { transform: scaleY(1); }
+
+.pg-adm-horarios .sb-item.active {
+	background: linear-gradient(90deg, rgba(59, 130, 246, 0.12), transparent);
+	color: var(--text-primary);
+}
+
+.pg-adm-horarios .sb-item.active::before { transform: scaleY(1); }
+
+.pg-adm-horarios .sb-item i {
+	min-width: 18px;
+	font-size: .92rem;
+	color: var(--text-faint);
+	transition: color .2s ease, transform .2s ease;
+}
+
+.pg-adm-horarios .sb-item.active i,
+.pg-adm-horarios .sb-item:hover i {
+	color: var(--accent);
+	transform: scale(1.08);
+}
+
+.pg-adm-horarios .sb-divider {
+	height: 1px;
+	background: var(--border-soft);
+	margin: .6rem 1.6rem;
+}
+
+.pg-adm-horarios .sb-logout {
+	margin-top: auto;
+	padding: 1.2rem 1.6rem 0;
+}
+
+.pg-adm-horarios .btn-logout {
+	width: 100%;
+	padding: .7rem;
+	background: transparent;
+	color: var(--danger);
+	border: 1px solid rgba(239, 68, 68, 0.3);
+	border-radius: var(--radius-sm);
+	font-weight: 600;
+	font-family: var(--font-body);
+	cursor: pointer;
+	font-size: .85rem;
+	transition: background .2s ease, border-color .2s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: .5rem;
+}
+
+.pg-adm-horarios .btn-logout:hover {
+	background: var(--danger-soft);
+	border-color: var(--danger);
+}
+
+/* ---------- Main / Topbar ---------- */
+.pg-adm-horarios .main {
+	margin-left: 272px;
+	flex: 1;
+	padding: 2.25rem 2.5rem 3rem;
+	position: relative;
+	z-index: 1;
+	max-width: 100%;
+}
+
+.pg-adm-horarios .topbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	margin-bottom: 2.2rem;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.pg-adm-horarios .topbar h1 {
+	font-family: var(--font-display);
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--text-primary);
+	display: flex;
+	align-items: center;
+	gap: .6rem;
+	letter-spacing: -0.01em;
+}
+
+.pg-adm-horarios .topbar h1 i { color: var(--clinical); font-size: 1.2rem; }
+
+.pg-adm-horarios .topbar p { color: var(--text-muted); font-size: .9rem; margin-top: .3rem; }
+
+.pg-adm-horarios .btn-back {
+	display: inline-flex;
+	align-items: center;
+	gap: .5rem;
+	padding: .6rem 1.1rem;
+	background: var(--bg-elevated);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	color: var(--text-muted);
+	text-decoration: none;
+	font-size: .85rem;
+	font-weight: 600;
+	transition: border-color .2s ease, color .2s ease;
+}
+
+.pg-adm-horarios .btn-back:hover { border-color: var(--accent); color: var(--text-primary); }
+
+.pg-adm-horarios .alert {
+	padding: .9rem 1.2rem;
+	border-radius: var(--radius-md);
+	margin-bottom: 1.4rem;
+	display: flex;
+	align-items: center;
+	gap: .65rem;
+	font-size: .88rem;
+	font-weight: 500;
+}
+
+.pg-adm-horarios .alert-success { background: var(--success-soft); color: #6ee7b7; border-left: 3px solid var(--success); }
+.pg-adm-horarios .alert-error { background: var(--danger-soft); color: #fca5a5; border-left: 3px solid var(--danger); }
+
+/* ---------- Formularios genéricos ---------- */
+.pg-adm-horarios .form-group {
+	display: flex;
+	flex-direction: column;
+	gap: .4rem;
+}
+
+.pg-adm-horarios .form-group label {
+	font-size: .8rem;
+	font-weight: 600;
+	color: var(--text-muted);
+}
+
+.pg-adm-horarios .form-group input,
+.pg-adm-horarios .form-group select,
+.pg-adm-horarios .form-group textarea {
+	padding: .7rem .9rem;
+	background: var(--bg-input);
+	border: 1px solid var(--border);
+	color: var(--text-primary);
+	border-radius: var(--radius-sm);
+	outline: none;
+	font-family: var(--font-body);
+	font-size: .9rem;
+	transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.pg-adm-horarios .form-group input:focus,
+.pg-adm-horarios .form-group select:focus,
+.pg-adm-horarios .form-group textarea:focus {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.pg-adm-horarios .form-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1.2rem;
+}
+
+.pg-adm-horarios .form-group.full { grid-column: 1 / -1; }
+
+/* ---------- Tabla genérica ---------- */
+.pg-adm-horarios .card-table {
+	background: var(--bg-panel);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-card);
+	overflow: hidden;
+}
+
+.pg-adm-horarios .table-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1.1rem 1.4rem;
+	border-bottom: 1px solid var(--border);
+	gap: 1rem;
+	flex-wrap: wrap;
+	background: var(--bg-elevated);
+}
+
+.pg-adm-horarios .table-header span {
+	font-family: var(--font-display);
+	font-weight: 600;
+	color: var(--text-primary);
+	font-size: .92rem;
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+}
+
+.pg-adm-horarios .table-header span i { color: var(--accent); }
+
+.pg-adm-horarios .table-header input {
+	padding: .55rem 1rem;
+	background: var(--bg-input);
+	border: 1px solid var(--border);
+	color: var(--text-primary);
+	border-radius: var(--radius-sm);
+	font-size: .85rem;
+	outline: none;
+	min-width: 220px;
+	font-family: var(--font-body);
+	transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.pg-adm-horarios .table-header input:focus {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.pg-adm-horarios .table-wrap { overflow-x: auto; }
+
+.pg-adm-horarios table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: .87rem;
+}
+
+.pg-adm-horarios thead tr { background: var(--bg-elevated); }
+
+.pg-adm-horarios th {
+	padding: .85rem 1rem;
+	text-align: left;
+	font-weight: 600;
+	color: var(--text-muted);
+	font-size: .76rem;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+	border-bottom: 1px solid var(--border);
+	font-family: var(--font-display);
+}
+
+.pg-adm-horarios td {
+	padding: .85rem 1rem;
+	border-bottom: 1px solid var(--border-soft);
+	color: var(--text-primary);
+	vertical-align: middle;
+}
+
+.pg-adm-horarios tbody tr { transition: background .15s ease; }
+.pg-adm-horarios tbody tr:hover td { background: var(--bg-elevated); }
+
+.pg-adm-horarios .empty {
+	text-align: center;
+	color: var(--text-muted);
+	padding: 2.4rem;
+	font-size: .9rem;
+}
+
+.pg-adm-horarios .badge {
+	display: inline-block;
+	padding: .3rem .75rem;
+	border-radius: 20px;
+	font-size: .76rem;
+	font-weight: 600;
+	background: var(--bg-elevated);
+	color: var(--text-primary);
+	border: 1px solid var(--border);
+}
+
+.pg-adm-horarios .badge-active { background: var(--success-soft); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.3); }
+.pg-adm-horarios .badge-inactive { background: var(--danger-soft); color: #fca5a5; border-color: rgba(239, 68, 68, 0.3); }
+.pg-adm-horarios .badge-warn { background: rgba(245, 158, 11, 0.12); color: #fcd34d; border-color: rgba(245, 158, 11, 0.3); }
+
+.pg-adm-horarios .btn-sm {
+	padding: .4rem .85rem;
+	border: none;
+	border-radius: var(--radius-sm);
+	font-size: .78rem;
+	font-weight: 600;
+	font-family: var(--font-body);
+	cursor: pointer;
+	transition: filter .2s ease, transform .15s ease;
+}
+
+.pg-adm-horarios .btn-sm:hover { filter: brightness(1.1); }
+.pg-adm-horarios .btn-sm:active { transform: scale(.96); }
+.pg-adm-horarios .btn-danger { background: var(--danger); color: #fff; }
+.pg-adm-horarios .btn-success { background: var(--success); color: #fff; }
+
+/* ---------- Accesibilidad ---------- */
+.pg-adm-horarios a:focus-visible, .pg-adm-horarios button:focus-visible, .pg-adm-horarios input:focus-visible, .pg-adm-horarios select:focus-visible, .pg-adm-horarios textarea:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+/* ---------- Animaciones de entrada ---------- */
+@keyframes adm-horarios-slide-in-left {
+	from { opacity: 0; transform: translateX(-16px); }
+	to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes adm-horarios-rise-in {
+	from { opacity: 0; transform: translateY(14px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.pg-adm-horarios .sidebar { animation: adm-horarios-slide-in-left .5s cubic-bezier(.16, 1, .3, 1) both; }
+
+	.pg-adm-horarios .sb-brand { opacity: 0; animation: adm-horarios-rise-in .4s ease both; }
+	.pg-adm-horarios .sb-user { opacity: 0; animation: adm-horarios-rise-in .45s ease .05s both; }
+	.pg-adm-horarios .sb-section:nth-of-type(1) { opacity: 0; animation: adm-horarios-rise-in .45s ease .1s both; }
+	.pg-adm-horarios .sb-item:nth-of-type(1) { opacity: 0; animation: adm-horarios-rise-in .45s ease .14s both; }
+	.pg-adm-horarios .sb-item:nth-of-type(2) { opacity: 0; animation: adm-horarios-rise-in .45s ease .17s both; }
+	.pg-adm-horarios .sb-item:nth-of-type(3) { opacity: 0; animation: adm-horarios-rise-in .45s ease .2s both; }
+	.pg-adm-horarios .sb-item:nth-of-type(4) { opacity: 0; animation: adm-horarios-rise-in .45s ease .23s both; }
+	.pg-adm-horarios .sb-item:nth-of-type(5) { opacity: 0; animation: adm-horarios-rise-in .45s ease .26s both; }
+	.pg-adm-horarios .sb-item:nth-of-type(6) { opacity: 0; animation: adm-horarios-rise-in .45s ease .29s both; }
+	.pg-adm-horarios .sb-divider { opacity: 0; animation: adm-horarios-rise-in .45s ease .32s both; }
+	.pg-adm-horarios .sb-item:nth-of-type(7) { opacity: 0; animation: adm-horarios-rise-in .45s ease .34s both; }
+	.pg-adm-horarios .sb-item:nth-of-type(8) { opacity: 0; animation: adm-horarios-rise-in .45s ease .37s both; }
+	.pg-adm-horarios .sb-item:nth-of-type(9) { opacity: 0; animation: adm-horarios-rise-in .45s ease .4s both; }
+	.pg-adm-horarios .sb-logout { opacity: 0; animation: adm-horarios-rise-in .45s ease .43s both; }
+
+	.pg-adm-horarios .topbar { opacity: 0; animation: adm-horarios-rise-in .5s ease .15s both; }
+}
+
+@media (max-width: 768px) {
+	.pg-adm-horarios .sidebar { width: 230px; }
+	.pg-adm-horarios .main { margin-left: 230px; padding: 1.4rem; }
+	.pg-adm-horarios .form-grid { grid-template-columns: 1fr; }
+}
+
+.pg-adm-horarios .schedule-container {
+	display: grid;
+	grid-template-columns: 1fr 2fr;
+	gap: 1.4rem;
+	align-items: start;
+}
+
+.pg-adm-horarios .card-ficha,
+.pg-adm-horarios .card-form {
+	background: var(--bg-panel);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	padding: 1.8rem;
+	box-shadow: var(--shadow-card);
+}
+
+.pg-adm-horarios .card-ficha h3,
+.pg-adm-horarios .card-form h3 {
+	font-family: var(--font-display);
+	color: var(--text-primary);
+	font-size: 1.05rem;
+	font-weight: 600;
+	margin-bottom: 1.2rem;
+	border-bottom: 1px solid var(--border);
+	padding-bottom: .8rem;
+	display: flex;
+	align-items: center;
+	gap: .6rem;
+}
+
+.pg-adm-horarios .card-ficha h3 i,
+.pg-adm-horarios .card-form h3 i { color: var(--accent); font-size: .95rem; }
+
+.pg-adm-horarios .doctor-profile {
+	background: var(--bg-elevated);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	padding: 1.5rem;
+	text-align: center;
+	margin-top: 1.5rem;
+	transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.pg-adm-horarios .doctor-profile[style*="block"] {
+		animation: adm-horarios-panel-open .35s cubic-bezier(.16, 1, .3, 1) both;
+	}
+}
+
+@keyframes adm-horarios-panel-open {
+	from { opacity: 0; transform: translateY(-8px) scaleY(.97); }
+	to { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+.pg-adm-horarios .doc-avatar {
+	width: 76px;
+	height: 76px;
+	background: rgba(20, 184, 166, 0.12);
+	border-radius: 50%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin: 0 auto .9rem;
+	font-size: 2.2rem;
+	color: var(--clinical);
+}
+
+.pg-adm-horarios .doc-info h4 { font-family: var(--font-display); color: var(--text-primary); font-size: 1.1rem; margin-bottom: .3rem; }
+
+.pg-adm-horarios .doc-esp {
+	color: var(--accent);
+	font-weight: 600;
+	font-size: .85rem;
+	margin-bottom: .3rem;
+	text-transform: uppercase;
+	letter-spacing: .03em;
+}
+
+.pg-adm-horarios .doc-cmp { color: var(--text-muted); font-size: .82rem; }
+
+.pg-adm-horarios .btn-primary {
+	padding: .8rem 1.4rem;
+	background: var(--accent);
+	color: #fff;
+	border: none;
+	border-radius: var(--radius-sm);
+	font-weight: 600;
+	font-family: var(--font-body);
+	cursor: pointer;
+	font-size: .92rem;
+	transition: filter .2s ease, transform .15s ease;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: .5rem;
+}
+
+.pg-adm-horarios .btn-primary:hover { filter: brightness(1.1); }
+.pg-adm-horarios .btn-primary:active { transform: scale(.98); }
+
+@media (prefers-reduced-motion: no-preference) {
+	.pg-adm-horarios .card-ficha { opacity: 0; animation: adm-horarios-rise-in .5s ease .22s both; }
+	.pg-adm-horarios .card-form { opacity: 0; animation: adm-horarios-rise-in .5s ease .28s both; }
+}
+
+@media (max-width: 900px) {
+	.pg-adm-horarios .schedule-container { grid-template-columns: 1fr; }
+}

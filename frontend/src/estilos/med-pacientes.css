@@ -1,0 +1,178 @@
+/* Estilo original: misPacientesMedico.css */
+.pg-med-pacientes .filter-box {
+	display: grid;
+	grid-template-columns: 1fr 240px;
+	gap: 14px;
+	margin: 1.1rem 0 1.4rem;
+}
+
+.pg-med-pacientes .search-wrap {
+	position: relative;
+}
+
+.pg-med-pacientes .search-wrap i {
+	position: absolute;
+	top: 50%;
+	left: 14px;
+	transform: translateY(-50%);
+	color: var(--text-faint);
+}
+
+.pg-med-pacientes .search-wrap input,
+.pg-med-pacientes .filter-box select {
+	width: 100%;
+	height: 44px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	padding: 0 14px;
+	background: var(--bg-input);
+	color: var(--text-primary);
+	font-family: var(--font-body);
+	font-weight: 500;
+	outline: none;
+	transition: border-color .2s ease;
+}
+
+.pg-med-pacientes .search-wrap input:focus,
+.pg-med-pacientes .filter-box select:focus {
+	border-color: var(--accent);
+}
+
+.pg-med-pacientes .search-wrap input {
+	padding-left: 42px;
+}
+
+.pg-med-pacientes .ranking-card {
+	background: var(--bg-panel);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	padding: 1.3rem;
+	box-shadow: var(--shadow-card);
+	border-top: 3px solid var(--clinical);
+}
+
+.pg-med-pacientes .patient-row {
+	display: grid;
+	grid-template-columns: 45px 1fr auto;
+	gap: 1rem;
+	align-items: center;
+	padding: 1rem;
+	border-bottom: 1px dashed var(--border-soft);
+	transition: background .15s ease;
+}
+
+.pg-med-pacientes .patient-row:hover {
+	background: var(--bg-elevated);
+}
+
+.pg-med-pacientes .patient-row:last-child {
+	border-bottom: none;
+}
+
+.pg-med-pacientes .rank-number {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: var(--clinical);
+	color: #06231f;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 700;
+	font-family: var(--font-display);
+	flex-shrink: 0;
+}
+
+.pg-med-pacientes .patient-info h3 {
+	font-family: var(--font-display);
+	color: var(--text-primary);
+	margin-bottom: .35rem;
+	font-size: .98rem;
+}
+
+.pg-med-pacientes .patient-info h3 i {
+	color: var(--accent);
+	margin-right: .4rem;
+}
+
+.pg-med-pacientes .patient-info p {
+	color: var(--text-muted);
+	font-size: .82rem;
+}
+
+.pg-med-pacientes .patient-meta {
+	display: flex;
+	gap: .6rem;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.pg-med-pacientes .badge-date,
+.pg-med-pacientes .badge-count {
+	padding: .45rem .7rem;
+	border-radius: var(--radius-sm);
+	font-weight: 700;
+	font-size: .74rem;
+	white-space: nowrap;
+}
+
+.pg-med-pacientes .badge-date {
+	background: rgba(59, 130, 246, 0.12);
+	color: #93c5fd;
+}
+
+.pg-med-pacientes .badge-count {
+	background: var(--success-soft);
+	color: #6ee7b7;
+}
+
+.pg-med-pacientes .empty-card {
+	background: var(--bg-panel);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	padding: 2.2rem;
+	text-align: center;
+	box-shadow: var(--shadow-card);
+	border-top: 3px solid var(--accent);
+}
+
+.pg-med-pacientes .empty-card h3 {
+	font-family: var(--font-display);
+	color: var(--text-primary);
+	margin-bottom: .6rem;
+}
+
+.pg-med-pacientes .empty-card p {
+	color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.pg-med-pacientes .filter-box {
+		opacity: 0;
+		animation: med-inicio-rise-in .5s ease .2s both;
+	}
+
+	.pg-med-pacientes .ranking-card {
+		opacity: 0;
+		animation: med-inicio-rise-in .5s ease .26s both;
+	}
+
+	.pg-med-pacientes .empty-card {
+		opacity: 0;
+		animation: med-inicio-rise-in .5s ease .25s both;
+	}
+}
+
+@media (max-width: 850px) {
+	.pg-med-pacientes .filter-box {
+		grid-template-columns: 1fr;
+	}
+
+	.pg-med-pacientes .patient-row {
+		grid-template-columns: 1fr;
+	}
+
+	.pg-med-pacientes .patient-meta {
+		flex-wrap: wrap;
+	}
+}

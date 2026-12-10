@@ -1,0 +1,42 @@
+<div class="pg-v-listado">
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="fade-in">
+    <div class="hs-section-title"><i class="fas fa-file-invoice-dollar"></i> Mi Estado de Cuenta</div>
+    <p style="color:#888; margin-bottom:20px">Historial transparente de tu inversión en salud y aportes voluntarios.</p>
+    <div style="background:#1e1e2d; border:1px solid #2b2b40; padding:20px 25px; border-radius:12px; margin-bottom:25px; display:flex; align-items:center; gap:20px">
+      <div style="width:60px; height:60px; background:#151521; border-radius:50%; display:flex; justify-content:center; align-items:center; border:2px solid #10b981">
+        <i class="fas fa-wallet" style="font-size:1.8rem; color:#10b981"></i>
+      </div>
+      <div>
+        <p style="color:#888; font-size:.85rem; font-weight:bold; text-transform:uppercase; margin-bottom:2px">Total Gastado / Aportado</p>
+        <h2 style="color:#fff; margin:0; font-size:1.8rem">S/ {{ datos()?.total ?? 0 | number: '1.2-2' }}</h2>
+      </div>
+    </div>
+    <div class="hs-card" style="overflow-x:auto">
+      <table class="hs-table" style="min-width:700px">
+        <thead><tr><th>Tipo de Gasto</th><th>Fecha y Hora</th><th>Detalle / Motivo</th><th>Destinatario</th><th>Método</th><th>Monto Pagado</th></tr></thead>
+        <tbody>
+          @for (t of datos()?.movimientos; track $index) {
+            <tr>
+              <td>
+                @if (t.tipo === 'Consulta') {
+                  <span style="background:#151521; color:#3b82f6; padding:4px 10px; border-radius:6px; font-size:.8rem; font-weight:bold; border:1px solid #1e3a8a"><i class="fas fa-stethoscope"></i> Cita Médica</span>
+                } @else {
+                  <span style="background:#332b14; color:#facc15; padding:4px 10px; border-radius:6px; font-size:.8rem; font-weight:bold; border:1px solid #854d0e"><i class="fas fa-hand-holding-heart"></i> Donación</span>
+                }
+              </td>
+              <td style="color:#b6d7ff">{{ t.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td>{{ t.detalle }}</td>
+              <td>{{ t.destino }}</td>
+              <td>{{ t.metodoPago }}</td>
+              <td><strong style="color:#10b981">S/ {{ t.monto | number: '1.2-2' }}</strong></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="6" style="text-align:center; color:#888; padding:30px">Aún no tienes registros de pagos ni donaciones.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

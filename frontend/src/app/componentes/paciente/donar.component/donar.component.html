@@ -1,0 +1,46 @@
+<div class="pg-v-donar">
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="fade-in">
+    <div class="donacion-header">
+      <i class="fas fa-hand-holding-heart header-icon"></i>
+      <h2>Apoya a tu Médico Favorito</h2>
+      <p>Tu contribución voluntaria va al especialista que elijas, como agradecimiento por su servicio y dedicación.</p>
+    </div>
+    <div class="donacion-container">
+      <form class="donacion-form" (ngSubmit)="donar()" ngNativeValidate>
+        <div class="form-group-donacion">
+          <label><i class="fas fa-user-md"></i> Médico al que deseas apoyar</label>
+          <select name="idMedico" [(ngModel)]="idMedico" required>
+            <option [ngValue]="null" disabled>Selecciona al doctor...</option>
+            @for (m of medicos(); track m.id) { <option [ngValue]="m.idUsuario">Dr(a). {{ m.nombre }} ({{ m.especialidad }})</option> }
+          </select>
+        </div>
+        <div class="form-group-donacion">
+          <label><i class="fas fa-donate"></i> Monto de Donación (S/)</label>
+          <input type="number" name="monto" [(ngModel)]="monto" min="1" max="99999" step="0.50" placeholder="Ej: 50.00" required>
+        </div>
+        <div class="form-group-donacion">
+          <label><i class="fas fa-wallet"></i> Método de Pago</label>
+          <select name="metodoPago" [(ngModel)]="metodoPago" required>
+            <option value="" disabled>Selecciona una opción...</option>
+            <option value="TARJETA">Tarjeta de Crédito / Débito</option>
+            <option value="YAPE">Yape</option>
+            <option value="PLIN">Plin</option>
+            <option value="EFECTIVO">Depósito en Efectivo / Agente</option>
+          </select>
+        </div>
+        <div class="form-group-donacion">
+          <label><i class="fas fa-envelope-open-text"></i> Mensaje de Agradecimiento</label>
+          <textarea name="mensaje" rows="2" [(ngModel)]="mensaje" maxlength="150" placeholder="Déjale unas palabras de aliento al doctor..."></textarea>
+        </div>
+        <button type="submit" class="btn-donar"><i class="fas fa-heart"></i> Enviar Donación Directa</button>
+      </form>
+      <div class="donacion-info">
+        <i class="fas fa-info-circle" style="font-size:2rem; color:#4ade80; margin-bottom:10px"></i>
+        <h4>Pago simulado</h4>
+        <p>Es un proyecto académico: la donación se registra en el sistema, pero no se realiza ningún cobro real.</p>
+      </div>
+    </div>
+  </div>
+</div>

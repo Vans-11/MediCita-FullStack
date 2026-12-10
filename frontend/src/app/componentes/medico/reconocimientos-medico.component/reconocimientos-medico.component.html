@@ -1,0 +1,36 @@
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1><i class="fas fa-heart"></i> Mis Reconocimientos</h1>
+      <p>Donaciones voluntarias que tus pacientes te han enviado.</p>
+    </div>
+    
+  </div>
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="total-card">
+    <div class="total-icon"><i class="fas fa-hand-holding-heart"></i></div>
+    <div>
+      <div class="total-label">Total recibido</div>
+      <div class="total-value">S/ {{ total() | number: '1.2-2' }}</div>
+    </div>
+  </div>
+  @if (lista().length) {
+    <div class="reconocimientos-list">
+      @for (r of lista(); track r.id) {
+        <div class="reconocimiento-card">
+          <div class="reconocimiento-header">
+            <span class="reconocimiento-monto">S/ {{ r.monto | number: '1.2-2' }}</span>
+            <span class="reconocimiento-fecha"><i class="fas fa-calendar"></i> {{ r.fecha | date: 'dd/MM/yyyy' }}</span>
+          </div>
+          <p class="reconocimiento-mensaje"><i class="fas fa-quote-left"></i> {{ r.mensaje }}</p>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-card">
+      <h3><i class="fas fa-info-circle"></i> Aún no tienes reconocimientos</h3>
+      <p>Cuando un paciente te envíe una donación voluntaria, aparecerá aquí.</p>
+    </div>
+  }
+</main>

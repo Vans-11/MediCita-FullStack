@@ -1,0 +1,26 @@
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1><i class="fas fa-calendar-plus"></i> Mis Próximos Turnos Libres</h1>
+      <p>Huecos de tu agenda futura que aún no tienen ninguna cita.</p>
+    </div>
+    
+  </div>
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="turnos-grid">
+    @for (t of turnos(); track t.id) {
+      <div class="turno-card">
+        <div class="turno-fecha"><i class="fas fa-calendar"></i> {{ t.fecha | date: 'dd/MM/yyyy' }}</div>
+        <div class="turno-hora"><i class="fas fa-clock"></i> {{ t.horaInicio.slice(0, 5) }} - {{ t.horaFin.slice(0, 5) }}</div>
+        <span class="turno-badge"><i class="fas fa-check-circle"></i> Disponible</span>
+      </div>
+    }
+  </div>
+  @if (turnos().length === 0) {
+    <div class="empty-card">
+      <h3><i class="fas fa-info-circle"></i> Sin turnos libres</h3>
+      <p>Todos tus horarios futuros ya tienen una cita, o el administrador aún no generó nuevos turnos.</p>
+    </div>
+  }
+</main>

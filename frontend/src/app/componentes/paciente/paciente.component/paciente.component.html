@@ -1,0 +1,90 @@
+<div class="pg-pac-inicio">
+  <app-latido />
+  <aside class="sidebar">
+    <div class="sb-brand"><i class="fas fa-plus-square"></i><span>MediCita</span></div>
+    <div class="sb-user">
+      <div class="sb-user-name"><i class="fas fa-user"></i> <span>{{ sesion()?.nombre }} {{ sesion()?.apellido }}</span></div>
+      <div class="sb-user-role">Paciente</div>
+    </div>
+    <span class="sb-section">Mi Salud</span>
+    <a class="sb-item" routerLink="/paciente" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><i class="fas fa-home"></i> Inicio</a>
+    <a class="sb-item" href="#" (click)="$event.preventDefault(); abrirFicha()"><i class="fas fa-id-card"></i> Mi Ficha Médica</a>
+    <div class="sb-divider"></div>
+    <span class="sb-section">Atenciones</span>
+    <a class="sb-item" routerLink="reservar" routerLinkActive="active"><i class="fas fa-calendar-plus"></i> Reservar Cita</a>
+    <a class="sb-item" routerLink="citas" routerLinkActive="active"><i class="fas fa-list-ul"></i> Mis Citas</a>
+    <a class="sb-item" routerLink="historial" routerLinkActive="active"><i class="fas fa-notes-medical"></i> Historial y Recetas</a>
+    <div class="sb-divider"></div>
+    <span class="sb-section">Pagos y Ayuda</span>
+    <a class="sb-item" routerLink="pagos" routerLinkActive="active"><i class="fas fa-credit-card"></i> Mis Pagos</a>
+    <a class="sb-item" routerLink="estado-cuenta" routerLinkActive="active"><i class="fas fa-file-invoice-dollar"></i> Mi Estado de Cuenta</a>
+    <a class="sb-item" routerLink="donar" routerLinkActive="active"><i class="fas fa-hand-holding-heart"></i> Hacer una Donación</a>
+    <div class="sb-logout">
+      <button type="button" class="btn-logout" (click)="salir()"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1><i class="fas fa-clinic-medical"></i> Portal del Paciente</h1>
+        <p>Hola, {{ sesion()?.nombre }}. Gestiona tus citas y revisa tu salud aquí.</p>
+      </div>
+    </div>
+    @if (error() && !modal()) { <div class="aviso mal">{{ error() }}</div> }
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="fas fa-clock"></i></div>
+        <div><div class="stat-value" style="font-size: 1.2rem">{{ resumen()?.proximaCita ? (resumen()!.proximaCita | date: 'dd MMM') : 'Ninguna' }}</div><div class="stat-label">Próxima cita</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon orange"><i class="fas fa-file-invoice-dollar"></i></div>
+        <div><div class="stat-value">{{ resumen()?.porPagar ?? 0 }}</div><div class="stat-label">Citas por pagar</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+        <div><div class="stat-value">{{ resumen()?.atendidas ?? 0 }}</div><div class="stat-label">Atenciones finalizadas</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon purple"><i class="fas fa-calendar-check"></i></div>
+        <div><div class="stat-value">{{ resumen()?.reservadas ?? 0 }}</div><div class="stat-label">Citas pagadas (Reserva)</div></div>
+      </div>
+    </div>
+    <router-outlet />
+  </main>
+
+  @if (modal()) {
+    <div class="modal-overlay" style="display: flex">
+      <div class="modal">
+        <div class="modal-header">
+          <h3><i class="fas fa-id-card"></i> Mi Ficha Médica</h3>
+          @if (resumen()?.ficha) { <button type="button" class="modal-close" (click)="modal.set(false)">&times;</button> }
+        </div>
+        @if (!resumen()?.ficha) {
+          <div class="aviso mal"><i class="fas fa-exclamation-triangle"></i> Completa tu información para continuar.</div>
+        }
+        @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+        <form (ngSubmit)="guardarFicha()" ngNativeValidate>
+          <div class="form-grid">
+            <div class="form-group"><label>Nombres</label><input type="text" [value]="sesion()?.nombre" disabled></div>
+            <div class="form-group"><label>Apellidos</label><input type="text" [value]="sesion()?.apellido" disabled></div>
+            <div class="form-group"><label>Fecha de Nacimiento</label><input type="date" name="fechaNacimiento" [(ngModel)]="ficha.fechaNacimiento" [max]="ayer" required></div>
+            <div class="form-group"><label>Sexo Biológico</label>
+              <select name="sexo" [(ngModel)]="ficha.sexo" required>
+                <option value="" disabled>Seleccionar...</option>
+                <option value="M">Masculino</option>
+                <option value="F">Femenino</option>
+              </select>
+            </div>
+            <div class="form-group full"><label>Dirección Actual</label><input type="text" name="direccion" [(ngModel)]="ficha.direccion" maxlength="150" required placeholder="Ej: Av. Principal 123"></div>
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Guardar Ficha</button>
+            @if (resumen()?.ficha) { <button type="button" class="btn-cancel" (click)="modal.set(false)">Cerrar</button> }
+            @else { <button type="button" class="btn-cancel" (click)="salir()">Cerrar sesión</button> }
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

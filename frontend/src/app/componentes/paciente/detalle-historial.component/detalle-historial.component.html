@@ -1,0 +1,39 @@
+<div class="pg-v-historial">
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="fade-in">
+    <div class="hs-section-title"><i class="fas fa-microscope"></i> Detalle de Atención Médica</div>
+    @if (h(); as h) {
+      <div class="hs-detail-header">
+        <div class="hs-header-info">
+          <h3><i class="fas fa-user-md"></i> Dr(a). {{ h.cita.medico }}</h3>
+          <p><i class="fas fa-stethoscope"></i> Especialidad: {{ h.cita.especialidad }}</p>
+          <p><i class="fas fa-calendar-check"></i> Fecha: {{ h.cita.fecha | date: 'dd/MM/yyyy' }} {{ h.cita.horaInicio.slice(0, 5) }}</p>
+        </div>
+        <div><a routerLink="/paciente/historial" class="btn-volver"><i class="fas fa-arrow-left"></i> Volver a mi Historial</a></div>
+      </div>
+      <div class="hs-grid">
+        <div class="hs-box"><h4><i class="fas fa-file-medical-alt"></i> Diagnóstico Médico</h4><p>{{ h.diagnostico }}</p></div>
+        <div class="hs-box tratamiento"><h4><i class="fas fa-briefcase-medical"></i> Plan de Tratamiento</h4><p>{{ h.tratamiento }}</p></div>
+        @if (h.observaciones) {
+          <div class="hs-box observacion"><h4><i class="fas fa-exclamation-circle"></i> Observaciones Adicionales</h4><p>{{ h.observaciones }}</p></div>
+        }
+      </div>
+      <div class="hs-recetas-container">
+        <h4><i class="fas fa-pills"></i> Receta Médica Asignada</h4>
+        @if (h.recetas.length) {
+          <table class="hs-receta-table">
+            <thead><tr><th>Medicamento</th><th>Dosis Recomendada</th><th>Frecuencia</th><th>Duración</th></tr></thead>
+            <tbody>
+              @for (r of h.recetas; track r.id) {
+                <tr><td><strong><i class="fas fa-capsules"></i> {{ r.medicamento }}</strong></td><td>{{ r.dosis }}</td><td>{{ r.frecuencia }}</td><td>{{ r.duracion }}</td></tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <div class="hs-empty"><p>El médico no asignó medicamentos en esta consulta.</p></div>
+        }
+      </div>
+    }
+  </div>
+</div>

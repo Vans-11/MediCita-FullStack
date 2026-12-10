@@ -1,0 +1,28 @@
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1><i class="fas fa-clipboard-list"></i> Atenciones del Paciente</h1>
+      <p>Historial de veces atendidas.</p>
+    </div>
+    
+  </div>
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="historial-card">
+    <table class="historial-table">
+      <thead><tr><th>Fecha de atención</th><th>Paciente</th><th>Motivo</th><th>Estado</th><th>Detalle de Atención</th></tr></thead>
+      <tbody>
+        @for (h of atenciones(); track h.id) {
+          <tr>
+            <td>{{ h.cita.fecha | date: 'dd/MM/yyyy' }} {{ h.cita.horaInicio.slice(0, 5) }}</td>
+            <td>{{ h.cita.paciente }}</td>
+            <td>{{ h.cita.motivo }}</td>
+            <td><span class="badge-green">{{ h.cita.estado }}</span></td>
+            <td><a class="btn-detail" [routerLink]="['/medico/historiales', h.id]"><i class="fas fa-eye"></i> Detalle de Atención</a></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <a class="btn-back" routerLink="/medico/historiales"><i class="fas fa-arrow-left"></i> Volver a Historial Clínico</a>
+  </div>
+</main>

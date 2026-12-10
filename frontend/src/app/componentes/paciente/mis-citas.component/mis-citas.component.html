@@ -1,0 +1,43 @@
+<div class="pg-v-citas">
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="fade-in">
+    <div class="mc-section-title"><i class="fas fa-list-ul"></i> Mi Registro de Citas</div>
+    <p style="color:#888; margin-bottom:1.5rem">Visualiza y gestiona todas tus reservas médicas.</p>
+    <div class="search-container">
+      <i class="fas fa-search"></i>
+      <input type="text" class="search-input" placeholder="Buscar por estado (Atendida, Por pagar...), doctor o fecha..." [value]="texto()" (input)="texto.set($any($event.target).value)">
+    </div>
+    <div class="mc-grid">
+      @for (c of filtradas(); track c.id) {
+        <div class="mc-card">
+          <div class="mc-card-header">
+            <span class="mc-especialidad">{{ c.especialidad }}</span>
+            <span [class]="'mc-badge ' + estados[c.estado].clase">{{ estados[c.estado].texto }}</span>
+          </div>
+          <div class="mc-card-body">
+            <h4>Dr(a). {{ c.medico }}</h4>
+            <div class="mc-info"><i class="fas fa-calendar-alt"></i> {{ c.fecha | date: 'dd/MM/yyyy' }}</div>
+            <div class="mc-info"><i class="fas fa-clock"></i> {{ c.horaInicio.slice(0, 5) }}</div>
+            <div class="mc-actions">
+              @if (c.estado === 'PENDIENTE') {
+                <a [routerLink]="['/paciente/citas', c.id, 'pago']" class="mc-btn mc-btn-pay"><i class="fas fa-credit-card"></i> Pagar Cita</a>
+                <a [routerLink]="['/paciente/citas', c.id, 'reprogramar']" class="mc-btn" style="background-color:#3b82f6; color:white" title="Cambiar fecha u hora"><i class="fas fa-sync-alt"></i> Reprogramar</a>
+                <button type="button" class="mc-btn mc-btn-cancel" title="Cancelar Cita" (click)="cancelar(c.id)"><i class="fas fa-times"></i></button>
+              }
+              @if (c.estado === 'RESERVA') {
+                <div style="font-size:.85rem; color:#10b981; font-weight:bold; width:100%; text-align:center; border:1px solid #166534; background:#1a3a2a; padding:8px; border-radius:8px">
+                  <i class="fas fa-check-circle"></i> Cita Pagada. Te esperamos.
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div style="grid-column:1/-1; background:#1e1e2d; padding:2rem; border-radius:10px; color:#888; text-align:center; border:1px dashed #2b2b40">
+          No hay citas que mostrar. ¡Anímate a reservar tu consulta!
+        </div>
+      }
+    </div>
+  </div>
+</div>

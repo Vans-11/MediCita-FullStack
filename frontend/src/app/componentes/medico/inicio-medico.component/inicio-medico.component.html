@@ -1,0 +1,66 @@
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1><i class="fas fa-stethoscope"></i> Panel Médico</h1>
+      <p>Bienvenido, Dr(a). {{ sesion()?.nombre }} {{ sesion()?.apellido }} — Revisa tu agenda y pacientes</p>
+    </div>
+    
+  </div>
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon orange"><i class="fas fa-calendar-day"></i></div>
+      <div><div class="stat-value">{{ datos()?.citasPorAtender ?? 0 }}</div><div class="stat-label">Citas por atender</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon teal"><i class="fas fa-check-circle"></i></div>
+      <div><div class="stat-value">{{ datos()?.atendidasMes ?? 0 }}</div><div class="stat-label">Atendidos este mes</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon blue"><i class="fas fa-door-open"></i></div>
+      <div><div class="stat-value">{{ datos()?.turnosLibres ?? 0 }}</div><div class="stat-label">Turnos libres publicados</div></div>
+    </div>
+  </div>
+  <div class="section-title"><i class="fas fa-briefcase-medical"></i> Accesos Rápidos</div>
+  <div class="actions-grid">
+    <div class="action-card orange">
+      <h3><i class="fas fa-list-ul"></i> Citas por Atender</h3>
+      <p>Revisa los pacientes agendados, verifica sus pagos y registra la atención.</p>
+      <a routerLink="citas" class="btn-action btn-orange">Iniciar Consultas</a>
+    </div>
+    <div class="action-card blue">
+      <h3><i class="fas fa-clock"></i> Mi Agenda</h3>
+      <p>Consulta las citas atendidas, canceladas y las inasistencias.</p>
+      <a routerLink="agenda" class="btn-action btn-blue">Ver Agenda</a>
+    </div>
+    <div class="action-card teal">
+      <h3><i class="fas fa-notes-medical"></i> Historiales</h3>
+      <p>Revisa y corrige los diagnósticos y recetas de tus pacientes.</p>
+      <a routerLink="historiales" class="btn-action btn-teal">Ver Historiales</a>
+    </div>
+    <div class="action-card red">
+      <h3><i class="fas fa-user-edit"></i> Mi Perfil</h3>
+      <p>Actualiza tu número de contacto y correo electrónico.</p>
+      <button type="button" class="btn-action btn-red" (click)="abrir()">Actualizar Datos</button>
+    </div>
+  </div>
+
+  @if (panel()) {
+    <div class="profile-panel" style="display: block">
+      <h3><i class="fas fa-id-card"></i> Actualizar mis datos</h3>
+      <p>Mantén tu información de contacto al día para la administración.</p>
+      <form (ngSubmit)="guardar()" ngNativeValidate>
+        <div class="profile-grid">
+          <div class="form-group"><label>Teléfono Celular</label><input type="text" name="telefono" maxlength="9" pattern="[0-9]{9}" [(ngModel)]="telefono" required></div>
+          <div class="form-group"><label>Correo Electrónico</label><input type="email" name="email" [(ngModel)]="email" required></div>
+        </div>
+        <div class="profile-actions">
+          <button type="submit" class="btn-action btn-teal"><i class="fas fa-save"></i> Guardar Cambios</button>
+          <button type="button" class="btn-action btn-cancel" (click)="panel.set(false)">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  }
+</main>

@@ -1,0 +1,39 @@
+<div class="pg-v-pago">
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="fade-in">
+    <div class="pago-header">
+      <i class="fas fa-file-invoice-dollar header-icon"></i>
+      <h2>Confirmar Pago de Consulta</h2>
+      <p>Completa el pago para asegurar tu turno médico. Una vez confirmado, el estado cambiará a RESERVA.</p>
+    </div>
+    @if (datos(); as d) {
+      <div class="pago-container">
+        <div class="pago-resumen">
+          <h4 style="color:#b6d7ff; margin-bottom:15px"><i class="fas fa-clipboard-list"></i> Resumen de Atención</h4>
+        <div class="resumen-item"><span class="resumen-label">Especialidad:</span><span class="resumen-valor">{{ d.cita.especialidad }}</span></div>
+        <div class="resumen-item"><span class="resumen-label">Médico:</span><span class="resumen-valor">Dr(a). {{ d.cita.medico }}</span></div>
+        <div class="resumen-item"><span class="resumen-label">Fecha y Hora:</span><span class="resumen-valor">{{ d.cita.fecha | date: 'dd/MM/yyyy' }} {{ d.cita.horaInicio.slice(0, 5) }}</span></div>
+          <hr style="border-color:#3b3b54; margin:20px 0">
+          <div class="resumen-item" style="font-size:1.2rem">
+            <span class="resumen-label" style="color:#fff">Total a Pagar:</span>
+            <span class="resumen-valor" style="color:#4ade80; font-weight:bold">S/ {{ d.monto | number: '1.2-2' }}</span>
+          </div>
+        </div>
+        <form class="pago-form" (ngSubmit)="pagar()" ngNativeValidate>
+          <div class="form-group-pago">
+            <label><i class="fas fa-wallet"></i> Selecciona tu Método de Pago</label>
+            <select name="metodo" [(ngModel)]="metodo" required>
+              <option value="" disabled>Selecciona una opción...</option>
+              <option value="TARJETA">Tarjeta de Crédito / Débito</option>
+              <option value="YAPE">Yape</option>
+              <option value="PLIN">Plin</option>
+            </select>
+          </div>
+          <div class="pago-seguro-box"><i class="fas fa-info-circle"></i> Pago simulado: no se realiza ningún cobro real</div>
+          <button type="submit" class="btn-pagar"><i class="fas fa-check-circle"></i> Confirmar y Pagar</button>
+        </form>
+      </div>
+    }
+  </div>
+</div>

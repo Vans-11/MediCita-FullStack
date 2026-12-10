@@ -1,0 +1,31 @@
+<div class="pg-v-reservar">
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="fade-in">
+    <div class="rc-section-title"><i class="fas fa-calendar-plus"></i> Reservar Nueva Cita</div>
+    <p style="color:#888; margin-bottom:1.5rem">Selecciona el horario de tu preferencia y describe el motivo de tu consulta médica.</p>
+    <div class="search-container">
+      <i class="fas fa-search"></i>
+      <input type="text" class="search-input" placeholder="Buscar por especialidad, doctor o fecha (Ej. Cardiología, Perez, 28/06)..." [value]="texto()" (input)="texto.set($any($event.target).value)">
+    </div>
+    <div class="rc-grid">
+      @for (h of filtrados(); track h.id) {
+      <div class="rc-card">
+        <div class="rc-card-header">
+          <span class="rc-especialidad">{{ h.especialidad }}</span>
+          <span class="rc-fecha"><i class="fas fa-calendar-day"></i> {{ h.fecha | date: 'dd/MM/yyyy' }}</span>
+        </div>
+        <div class="rc-card-body">
+          <h4>Dr(a). {{ h.medico }}</h4>
+          <div class="rc-time"><i class="fas fa-clock"></i> {{ h.horaInicio.slice(0, 5) }} - {{ h.horaFin.slice(0, 5) }}</div>
+          <form class="rc-form" (ngSubmit)="reservar(h.id)" ngNativeValidate>
+            <textarea name="motivo{{ h.id }}" class="rc-input" placeholder="Describe brevemente tus síntomas o motivo..." [(ngModel)]="motivos[h.id]" required maxlength="250"></textarea>
+            <button type="submit" class="rc-btn"><i class="fas fa-check-circle"></i> Reservar Turno</button>
+          </form>
+        </div>
+      </div>
+      }
+    </div>
+    @if (filtrados().length === 0) { <div style="background:#1e1e2d; padding:20px; border-radius:10px; color:#888; text-align:center; border:1px dashed #2b2b40">No hay horarios disponibles en este momento.</div> }
+  </div>
+</div>

@@ -1,0 +1,55 @@
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1><i class="fas fa-file-invoice-dollar"></i> Ingresos y Pagos</h1>
+      <p>Registro global de todos los pagos recibidos</p>
+    </div>
+    <a routerLink="/admin" class="btn-back"><i class="fas fa-arrow-left"></i> Volver</a>
+  </div>
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <form class="filter-form" (ngSubmit)="cargar()" ngNativeValidate>
+    <div class="filter-group"><label>Desde:</label><input type="date" name="inicio" [(ngModel)]="inicio" required></div>
+    <div class="filter-group"><label>Hasta:</label><input type="date" name="fin" [(ngModel)]="fin" required></div>
+    <div class="filter-actions">
+      <button type="submit" class="btn-primary"><i class="fas fa-filter"></i> Filtrar Caja</button>
+      <button type="button" class="btn-back" (click)="limpiar()">Limpiar</button>
+    </div>
+  </form>
+  <div class="stats-mini">
+    <div class="mini-card green">
+      <i class="fas fa-money-bill-wave"></i>
+      <div>
+        <div class="mini-val">S/ {{ datos()?.total ?? 0 | number: '1.2-2' }}</div>
+        <div class="mini-label">Total ingresos en el periodo</div>
+      </div>
+    </div>
+  </div>
+  <div class="card-table">
+    <div class="table-header">
+      <span><i class="fas fa-list"></i> Pagos registrados</span>
+      <input type="text" placeholder="Buscar pago..." [value]="texto()" (input)="texto.set($any($event.target).value)">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Paciente</th><th>Monto (S/)</th><th>Método</th><th>Fecha</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+          @for (p of filtrados(); track p.id; let i = $index) {
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <td>{{ p.paciente }}</td>
+              <td>{{ p.monto | number: '1.2-2' }}</td>
+              <td>{{ p.metodoPago }}</td>
+              <td>{{ p.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td><span class="badge badge-active">Pagado</span></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="6" class="empty">No hay pagos registrados.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>

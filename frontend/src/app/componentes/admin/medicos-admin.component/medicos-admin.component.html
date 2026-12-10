@@ -1,0 +1,76 @@
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1><i class="fas fa-user-md"></i> Gestión de Médicos</h1>
+      <p>Registra y administra el staff clínico</p>
+    </div>
+    <button type="button" class="btn-primary" (click)="abrir()"><i class="fas fa-plus"></i> Nuevo Médico</button>
+  </div>
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="card-table">
+    <div class="table-header">
+      <span><i class="fas fa-list"></i> Lista de Médicos</span>
+      <input type="text" placeholder="Buscar médico..." [value]="texto()" (input)="texto.set($any($event.target).value)">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Nombre</th><th>DNI</th><th>CMP</th><th>Especialidad</th><th>Estado</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+          @for (m of filtrados(); track m.id; let i = $index) {
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <td>{{ m.nombre }}</td>
+              <td>{{ m.dni }}</td>
+              <td>{{ m.cmp }}</td>
+              <td>{{ m.especialidad }}</td>
+              <td>
+                @if (m.estado === 'A') { <span class="badge badge-active">Activo</span> }
+                @else { <span class="badge badge-inactive">Inactivo</span> }</td>
+              <td><button type="button" [class]="m.estado === 'A' ? 'btn-sm btn-danger' : 'btn-sm btn-success'" (click)="alternar(m.id)">{{ m.estado === 'A' ? 'Desactivar' : 'Activar' }}</button>
+                <button type="button" class="btn-sm" style="background:#451a1a; color:#fca5a5; border:1px solid #ef4444; margin-left:5px" title="Anular todas sus citas pendientes" (click)="cancelarCitas(m)"><i class="fas fa-ban"></i></button></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="7" class="empty">No hay médicos registrados.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+@if (modal()) {
+  <div class="modal-overlay" style="display: flex">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-user-md"></i> Registrar Médico</h3>
+        <button type="button" class="modal-close" (click)="modal.set(false)">&times;</button>
+      </div>
+      @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+      <form (ngSubmit)="crear()" ngNativeValidate>
+        <div class="form-grid">
+          <div class="form-group"><label>Nombre</label><input type="text" name="nombre" [(ngModel)]="usuario.nombre"  required></div>
+          <div class="form-group"><label>Apellido</label><input type="text" name="apellido" [(ngModel)]="usuario.apellido"  required></div>
+          <div class="form-group"><label>DNI</label><input type="text" name="dni" [(ngModel)]="usuario.dni" maxlength="8" pattern="[0-9]{8}" required></div>
+          <div class="form-group"><label>Email</label><input type="email" name="email" [(ngModel)]="usuario.email"  required></div>
+          <div class="form-group"><label>Teléfono</label><input type="text" name="telefono" [(ngModel)]="usuario.telefono" maxlength="9" pattern="[0-9]{9}" required></div>
+          <div class="form-group"><label>CMP</label><input type="text" name="cmp" [(ngModel)]="cmp" required></div>
+          <div class="form-group"><label>Usuario</label><input type="text" name="username" [(ngModel)]="usuario.username"  required></div>
+          <div class="form-group"><label>Contraseña</label><input type="password" name="password" [(ngModel)]="usuario.password" minlength="8" required></div>
+          <div class="form-group full"><label>Especialidad</label>
+            <select name="idEspecialidad" [(ngModel)]="idEspecialidad" required>
+              <option [ngValue]="null" disabled>-- Seleccionar --</option>
+              @for (e of especialidades(); track e.id) { <option [ngValue]="e.id">{{ e.nombre }}</option> }
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Registrar</button>
+          <button type="button" class="btn-cancel" (click)="modal.set(false)">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

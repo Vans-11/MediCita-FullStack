@@ -1,0 +1,26 @@
+<div [class]="pagina()">
+  <app-latido />
+  <aside class="sidebar">
+    <div class="sb-brand"><i class="fas fa-hospital-alt"></i><span>MediCita</span></div>
+    <div class="sb-user">
+      <div class="sb-user-name"><i class="fas fa-user-shield"></i> <span>{{ sesion()?.nombre }} {{ sesion()?.apellido }}</span></div>
+      <div class="sb-user-role">Administrador del sistema</div>
+    </div>
+    <span class="sb-section">Gestión Clínica</span>
+    <a class="sb-item" routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a class="sb-item" routerLink="pacientes" routerLinkActive="active"><i class="fas fa-users"></i> Pacientes</a>
+    <a class="sb-item" routerLink="medicos" routerLinkActive="active"><i class="fas fa-user-md"></i> Médicos</a>
+    <a class="sb-item" routerLink="especialidades" routerLinkActive="active"><i class="fas fa-stethoscope"></i> Especialidades</a>
+    <a class="sb-item" routerLink="horarios" routerLinkActive="active"><i class="fas fa-clock"></i> Horarios Médicos</a>
+    <a class="sb-item" routerLink="reportes" routerLinkActive="active"><i class="fas fa-chart-pie"></i> Reportes y Farmacia</a>
+    <div class="sb-divider"></div>
+    <span class="sb-section">Auditoría Operativa</span>
+    <a class="sb-item" routerLink="citas" routerLinkActive="active"><i class="fas fa-calendar-check"></i> Todas las Citas</a>
+    <a class="sb-item" routerLink="finanzas" routerLinkActive="active"><i class="fas fa-file-invoice-dollar"></i> Ingresos y Pagos</a>
+    <a class="sb-item" routerLink="donaciones" routerLinkActive="active"><i class="fas fa-hand-holding-dollar"></i> Donaciones</a>
+    <div class="sb-logout">
+      <button type="button" class="btn-logout" (click)="salir()"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button>
+    </div>
+  </aside>
+  <router-outlet />
+</div>

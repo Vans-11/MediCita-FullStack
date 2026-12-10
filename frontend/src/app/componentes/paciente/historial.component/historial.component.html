@@ -1,0 +1,25 @@
+<div class="pg-v-listado">
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="fade-in">
+    <div class="hs-section-title"><i class="fas fa-notes-medical"></i> Mi Historial Clínico</div>
+    <div class="hs-card">
+      <table class="hs-table">
+        <thead><tr><th>Fecha de Atención</th><th>Especialidad</th><th>Médico Tratante</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody>
+          @for (c of atendidas(); track c.id) {
+            <tr>
+              <td>{{ c.fecha | date: 'dd/MM/yyyy' }} {{ c.horaInicio.slice(0, 5) }}</td>
+              <td>{{ c.especialidad }}</td>
+              <td><i class="fas fa-user-md hs-icon-md"></i> Dr(a). {{ c.medico }}</td>
+              <td><span class="badge-atendida">ATENDIDA</span></td>
+              <td><a [routerLink]="['/paciente/historial', c.id]" class="btn-detalles"><i class="fas fa-eye"></i> Ver Detalles</a></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="hs-empty"><i class="fas fa-folder-open"></i><br>Aún no tienes atenciones médicas registradas.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

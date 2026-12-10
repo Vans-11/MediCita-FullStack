@@ -1,0 +1,55 @@
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1><i class="fas fa-calendar-alt"></i> Generador de Horarios</h1>
+      <p>Configura turnos masivos de trabajo para el staff médico</p>
+    </div>
+    <button type="button" class="btn-back" style="border-color:#ef4444; color:#fca5a5" (click)="limpiar()"><i class="fas fa-broom"></i> Limpiar BD Horarios</button>
+  </div>
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="schedule-container">
+    <div class="card-ficha">
+      <h3><i class="fas fa-user-check"></i> 1. Selección de Médico</h3>
+      <div class="form-group">
+        <label>Buscar Médico Activo:</label>
+        <select name="idMedico" form="formGenerador" [ngModel]="idMedico()" (ngModelChange)="idMedico.set($event)" required>
+          <option [ngValue]="null" disabled>Seleccione un doctor...</option>
+          @for (m of medicos(); track m.id) { <option [ngValue]="m.id">{{ m.nombre }} - {{ m.especialidad }}</option> }
+        </select>
+      </div>
+      @if (elegido(); as m) {
+        <div class="doctor-profile" style="display: flex">
+          <div class="doc-avatar"><i class="fas fa-user-md"></i></div>
+          <div class="doc-info">
+            <h4>{{ m.nombre }}</h4>
+            <p class="doc-esp">{{ m.especialidad }}</p>
+            <p class="doc-cmp">CMP Registrado: <span style="color:white; font-weight:bold">{{ m.cmp }}</span></p>
+          </div>
+        </div>
+      }
+    </div>
+    <div class="card-form">
+      <h3><i class="fas fa-cogs"></i> 2. Configuración de Turnos</h3>
+      <form id="formGenerador" (ngSubmit)="generar()" ngNativeValidate>
+        <div class="form-grid">
+          <div class="form-group"><label>Fecha de Inicio</label><input type="date" name="fechaInicio" [(ngModel)]="fechaInicio" [min]="hoy" required></div>
+          <div class="form-group"><label>Fecha de Fin</label><input type="date" name="fechaFin" [(ngModel)]="fechaFin" [min]="fechaInicio || hoy" required></div>
+          <div class="form-group"><label>Hora de Ingreso</label><input type="time" name="horaInicio" [(ngModel)]="horaInicio" required></div>
+          <div class="form-group"><label>Hora de Salida</label><input type="time" name="horaFin" [(ngModel)]="horaFin" required></div>
+          <div class="form-group full">
+            <label>Duración por Cita</label>
+            <select name="intervalo" [(ngModel)]="intervalo" required>
+              <option [ngValue]="15">15 minutos (Rápido)</option>
+              <option [ngValue]="20">20 minutos (Estándar)</option>
+              <option [ngValue]="30">30 minutos (Recomendado)</option>
+              <option [ngValue]="45">45 minutos (Especialidad)</option>
+              <option [ngValue]="60">60 minutos (1 hora)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; margin-top:1.5rem"><i class="fas fa-magic"></i> Crear Horario Masivo</button>
+      </form>
+    </div>
+  </div>
+</main>

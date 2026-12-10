@@ -1,0 +1,45 @@
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1><i class="fas fa-calendar-check"></i> Auditoría de Citas</h1>
+      <p>Visualiza todas las reservas del sistema</p>
+    </div>
+    <a routerLink="/admin" class="btn-back"><i class="fas fa-arrow-left"></i> Volver</a>
+  </div>
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="card-table">
+    <div class="table-header">
+      <span><i class="fas fa-list"></i> Todas las Citas</span>
+      <input type="text" placeholder="Buscar..." [value]="texto()" (input)="texto.set($any($event.target).value)">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Paciente</th><th>Médico</th><th>Especialidad</th><th>Fecha/Hora</th><th>Motivo</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+          @for (c of filtrados(); track c.id; let i = $index) {
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <td>{{ c.paciente }}</td>
+              <td>Dr(a). {{ c.medico }}</td>
+              <td>{{ c.especialidad }}</td>
+              <td>{{ c.fecha | date: 'dd/MM/yyyy' }} {{ c.horaInicio.slice(0, 5) }}</td>
+              <td>{{ c.motivo }}</td>
+              <td>@switch (c.estado) {
+                @case ('PENDIENTE') { <span class="badge badge-warn">Pendiente</span> }
+                @case ('RESERVA') { <span class="badge badge-warn">Reserva</span> }
+                @case ('ATENDIDA') { <span class="badge badge-active">Atendida</span> }
+                @case ('CANCELADA') { <span class="badge badge-inactive">Cancelada</span> }
+                @default { <span class="badge">{{ c.estado }}</span> }
+              }</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="7" class="empty">No hay citas registradas.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>

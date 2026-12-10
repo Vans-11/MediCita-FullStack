@@ -1,0 +1,133 @@
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1><i class="fas fa-user-md"></i> Atender Paciente</h1>
+      <p>Completa el historial clínico y la receta médica del paciente.</p>
+    </div>
+    <button type="button" class="btn-expediente" (click)="expediente.set(true)"><i class="fas fa-folder-open"></i> Ver Historial Completo</button>
+  </div>
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  @if (datos(); as d) {
+    <div class="attention-card">
+      <div class="patient-box">
+        <h3><i class="fas fa-user-injured"></i> {{ d.cita.paciente }}</h3>
+        <p><i class="fas fa-calendar"></i> <b>Fecha:</b> {{ d.cita.fecha | date: 'dd/MM/yyyy' }}</p>
+        <p><i class="fas fa-clock"></i> <b>Horario:</b> {{ d.cita.horaInicio.slice(0, 5) }} - {{ d.cita.horaFin.slice(0, 5) }}</p>
+        <p><i class="fas fa-comment-medical"></i> <b>Motivo:</b> {{ d.cita.motivo }}</p>
+      </div>
+
+      <form (ngSubmit)="pedir('atender')" ngNativeValidate>
+        <div class="form-section">
+          <h3><i class="fas fa-file-medical"></i> Historial clínico</h3>
+        <div class="form-group">
+          <label>Diagnóstico médico</label>
+          <textarea name="diagnostico" [(ngModel)]="form.diagnostico" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Tratamiento indicado</label>
+          <textarea name="tratamiento" [(ngModel)]="form.tratamiento" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Observaciones adicionales</label>
+          <textarea name="observaciones" [(ngModel)]="form.observaciones" ></textarea>
+        </div>
+        </div>
+
+        @if (d.recetasFrecuentes.length) {
+          <div class="form-section">
+            <h3><i class="fas fa-star"></i> Tus recetas más usadas</h3>
+            <p class="frecuentes-hint">Haz clic en una tarjeta para rellenar la primera receta automáticamente.</p>
+            <div class="frecuentes-grid">
+              @for (f of d.recetasFrecuentes; track $index) {
+                <div class="frecuente-card" (click)="usar(f)">
+                  <div class="frecuente-medicamento"><i class="fas fa-pills"></i> {{ f.medicamento }}</div>
+                  <div class="frecuente-detalle">{{ f.dosis }} · {{ f.frecuencia }} · {{ f.duracion }}</div>
+                  <span class="frecuente-veces">Usada {{ f.veces }} veces</span>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <div class="form-section">
+          <div class="section-header">
+            <h3><i class="fas fa-prescription-bottle-medical"></i> Receta médica</h3>
+            <button type="button" class="btn-add-receta" (click)="agregar()"><i class="fas fa-plus"></i> Agregar otra receta</button>
+          </div>
+          @for (r of recetas(); track r.clave) {
+            <div class="receta-item">
+              @if (recetas().length > 1) {
+                <button type="button" class="btn-remove-receta" (click)="quitar(r.clave)"><i class="fas fa-times"></i></button>
+              }
+              <div class="form-grid">
+              <div class="form-group"><label>Medicamento</label><input type="text" name="medicamento{{ r.clave }}" [(ngModel)]="r.medicamento" placeholder="Ej. Paracetamol 500mg" maxlength="100" required></div>
+              <div class="form-group"><label>Dosis</label><input type="text" name="dosis{{ r.clave }}" [(ngModel)]="r.dosis" placeholder="Ej. 1 tableta" maxlength="100" required></div>
+              <div class="form-group"><label>Frecuencia</label><input type="text" name="frecuencia{{ r.clave }}" [(ngModel)]="r.frecuencia" placeholder="Ej. Cada 8 horas" maxlength="100" required></div>
+              <div class="form-group"><label>Duración</label><input type="text" name="duracion{{ r.clave }}" [(ngModel)]="r.duracion" placeholder="Ej. 5 días" maxlength="100" required></div>
+              </div>
+            </div>
+          }
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-action btn-teal"><i class="fas fa-check-circle"></i> Confirmar atención</button>
+        </div>
+      </form>
+
+      <div class="cancel-form">
+        <button type="button" class="btn-action btn-red" (click)="pedir('cancelar')"><i class="fas fa-times-circle"></i> Cancelar cita</button>
+      </div>
+      <div class="cancel-form">
+        <button type="button" class="btn-action btn-gray" (click)="pedir('ausente')"><i class="fas fa-user-clock"></i> Paciente no asistió</button>
+      </div>
+    </div>
+  }
+</main>
+@if (accion()) {
+  <div class="modal-overlay" style="display: flex">
+    <div class="modal-box">
+      <div class="modal-icon {{ accion() === 'atender' ? 'success' : accion() === 'cancelar' ? 'danger' : 'warning' }}"><i class="fas fa-question-circle"></i></div>
+      <h3>Confirmar acción</h3>
+      <p>{{ accion() === 'atender' ? '¿Estás seguro de guardar el historial y receta médica?' : accion() === 'cancelar' ? '¿Estás seguro de cancelar esta cita médica?' : '¿Confirmas que el paciente no se presentó?' }}</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-confirm" (click)="confirmar()">Sí, continuar</button>
+        <button type="button" class="btn-modal-cancel" (click)="accion.set(null)">No, volver</button>
+      </div>
+    </div>
+  </div>
+}
+@if (expediente()) {
+  <div class="modal-overlay" style="display: flex">
+    <div class="modal-box modal-expediente">
+      <div class="modal-expediente-header">
+        <h3><i class="fas fa-folder-open"></i> Expediente Clínico Global</h3>
+        <button type="button" class="modal-close-x" (click)="expediente.set(false)"><i class="fas fa-times"></i></button>
+      </div>
+      <p class="modal-expediente-sub">Historial completo del paciente, registrado por cualquier médico de la clínica.</p>
+      <div class="expediente-scroll">
+        @for (e of datos()?.expediente; track e.id) {
+          <div class="expediente-entry">
+            <div class="expediente-entry-header">
+              <span class="expediente-fecha"><i class="fas fa-calendar"></i> {{ e.cita.fecha | date: 'dd/MM/yyyy' }}</span>
+              <span class="expediente-medico"><i class="fas fa-user-md"></i> Dr(a). {{ e.cita.medico }} — {{ e.cita.especialidad }}</span>
+            </div>
+            <p class="expediente-motivo"><b>Motivo:</b> {{ e.cita.motivo }}</p>
+            <p><b>Diagnóstico:</b> {{ e.diagnostico }}</p>
+            <p><b>Tratamiento:</b> {{ e.tratamiento }}</p>
+            @if (e.observaciones) { <p><b>Observaciones:</b> {{ e.observaciones }}</p> }
+            @if (e.recetas.length) {
+              <div class="expediente-recetas">
+                <b><i class="fas fa-prescription-bottle-medical"></i> Recetado:</b>
+                <ul>
+                  @for (r of e.recetas; track r.id) { <li>{{ r.medicamento }} — {{ r.dosis }}, {{ r.frecuencia }}, {{ r.duracion }}</li> }
+                </ul>
+              </div>
+            }
+          </div>
+        } @empty {
+          <div class="expediente-empty"><i class="fas fa-info-circle"></i> Este paciente no tiene atenciones previas registradas.</div>
+        }
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,48 @@
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1><i class="fas fa-hand-holding-dollar"></i> Registro de Donaciones</h1>
+      <p>Aportes voluntarios recibidos por los médicos</p>
+    </div>
+    <a routerLink="/admin" class="btn-back"><i class="fas fa-arrow-left"></i> Volver</a>
+  </div>
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="stats-mini">
+    <div class="mini-card teal">
+      <i class="fas fa-donate"></i>
+      <div>
+        <div class="mini-val">S/ {{ datos()?.total ?? 0 | number: '1.2-2' }}</div>
+        <div class="mini-label">Total donado</div>
+      </div>
+    </div>
+  </div>
+  <div class="card-table">
+    <div class="table-header">
+      <span><i class="fas fa-list"></i> Donaciones</span>
+      <input type="text" placeholder="Buscar..." [value]="texto()" (input)="texto.set($any($event.target).value)">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Donante</th><th>Médico</th><th>Monto (S/)</th><th>Método</th><th>Fecha</th><th>Mensaje</th></tr>
+        </thead>
+        <tbody>
+          @for (d of filtrados(); track d.id; let i = $index) {
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <td>{{ d.donante }}</td>
+              <td>Dr(a). {{ d.medico }}</td>
+              <td>{{ d.monto | number: '1.2-2' }}</td>
+              <td>{{ d.metodoPago }}</td>
+              <td>{{ d.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td>{{ d.mensaje }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="7" class="empty">No hay donaciones registradas.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>

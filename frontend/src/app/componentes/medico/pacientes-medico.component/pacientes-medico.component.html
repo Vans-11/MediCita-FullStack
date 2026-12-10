@@ -1,0 +1,45 @@
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1><i class="fas fa-users"></i> Mis Pacientes</h1>
+      <p>Pacientes atendidos por Dr(a). {{ sesion()?.nombre }} {{ sesion()?.apellido }}</p>
+    </div>
+    
+  </div>
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="filter-box">
+    <div class="search-wrap">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Buscar por paciente, DNI o sexo..." [value]="texto()" (input)="texto.set($any($event.target).value)">
+    </div>
+    <select (change)="orden.set($any($event.target).value)">
+      <option value="mayor">Más atendidos primero</option>
+      <option value="menor">Menos atendidos primero</option>
+      <option value="reciente">Última atención reciente</option>
+      <option value="antigua">Última atención antigua</option>
+    </select>
+  </div>
+  @if (ordenados().length) {
+    <div class="ranking-card">
+      @for (p of ordenados(); track p.id; let i = $index) {
+        <div class="patient-row">
+          <div class="rank-number">{{ i + 1 }}</div>
+          <div class="patient-info">
+            <h3><i class="fas fa-user-injured"></i> {{ p.nombre }}</h3>
+            <p><b>DNI:</b> {{ p.dni }} &nbsp; | &nbsp; <b>Sexo:</b> {{ p.sexo }}</p>
+          </div>
+          <div class="patient-meta">
+            <span class="badge-date"><i class="fas fa-calendar"></i> {{ p.ultimaAtencion | date: 'dd/MM/yyyy' }}</span>
+            <span class="badge-count">{{ p.totalAtenciones }} atenciones</span>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-card">
+      <h3><i class="fas fa-info-circle"></i> Sin pacientes atendidos</h3>
+      <p>No hay pacientes con citas atendidas que mostrar.</p>
+    </div>
+  }
+</main>

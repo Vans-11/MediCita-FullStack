@@ -1,0 +1,81 @@
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1><i class="fas fa-calendar-day"></i> Citas por Atender</h1>
+      <p>Dr(a). {{ sesion()?.nombre }} {{ sesion()?.apellido }} — pacientes agendados</p>
+    </div>
+    
+  </div>
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="section-title"><i class="fas fa-list-ul"></i> Lista de pacientes citados</div>
+  <div class="filter-box">
+    <div class="search-wrap">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Buscar por paciente, motivo o estado..." [value]="texto()" (input)="texto.set($any($event.target).value)">
+    </div>
+    <select (change)="estado.set($any($event.target).value)">
+      <option value="">Todos los estados</option>
+      <option value="PENDIENTE">Pendiente</option>
+      <option value="RESERVA">Reserva</option>
+    </select>
+    <select (change)="orden.set($any($event.target).value)">
+      <option value="recientes">Más recientes primero</option>
+      <option value="antiguas">Más antiguas primero</option>
+    </select>
+  </div>
+  <div class="citas-grid">
+    @for (c of filtradas(); track c.id) {
+      <div class="cita-card">
+        <div class="cita-header">
+          <h3><i class="fas fa-user-injured"></i> {{ c.paciente }}</h3>
+          <span class="badge" [class]="c.estado === 'PENDIENTE' ? 'badge badge-red' : 'badge badge-yellow'">{{ c.estado }}</span>
+        </div>
+        <div class="cita-info">
+          <p><i class="fas fa-calendar"></i> <b>Fecha:</b> {{ c.fecha | date: 'dd/MM/yyyy' }}</p>
+          <p><i class="fas fa-clock"></i> <b>Horario:</b> {{ c.horaInicio.slice(0, 5) }} - {{ c.horaFin.slice(0, 5) }}</p>
+          <p><i class="fas fa-comment-medical"></i> <b>Motivo:</b> {{ c.motivo }}</p>
+        </div>
+        <div class="cita-actions">
+          @if (c.estado === 'RESERVA') {
+            <a [routerLink]="['/medico/atender', c.id]" class="btn-action btn-orange"><i class="fas fa-user-md"></i> Atender paciente</a>
+          } @else {
+            <button type="button" class="btn-action btn-disabled" (click)="sinPago.set(true)"><i class="fas fa-lock"></i> Pago pendiente</button>
+          }
+          <button type="button" class="btn-action btn-gray" (click)="pedir('ausente', c.id)"><i class="fas fa-user-clock"></i> No asistió</button>
+          <button type="button" class="btn-action btn-red" (click)="pedir('cancelar', c.id)"><i class="fas fa-times"></i> Cancelar</button>
+        </div>
+      </div>
+    }
+  </div>
+  @if (filtradas().length === 0) {
+    <div class="empty-card">
+      <h3><i class="fas fa-info-circle"></i> Sin citas pendientes</h3>
+      <p>No tienes pacientes agendados actualmente.</p>
+      <a routerLink="/medico" class="btn-action btn-blue">Volver al panel</a>
+    </div>
+  }
+</main>
+@if (accion()) {
+  <div class="modal-overlay" style="display: flex">
+    <div class="modal-box">
+      <div class="modal-icon warning"><i class="fas fa-question-circle"></i></div>
+      <h3>Confirmar acción</h3>
+      <p>{{ accion()?.tipo === 'ausente' ? '¿Confirmas que el paciente no se presentó a esta cita?' : '¿Estás seguro de cancelar esta cita médica?' }}</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-confirm" (click)="confirmar()">Sí, continuar</button>
+        <button type="button" class="btn-modal-cancel" (click)="accion.set(null)">No, volver</button>
+      </div>
+    </div>
+  </div>
+}
+@if (sinPago()) {
+  <div class="modal-overlay" style="display: flex">
+    <div class="modal-box">
+      <div class="modal-icon warning"><i class="fas fa-lock"></i></div>
+      <h3>No se puede atender</h3>
+      <p>Esta cita aún está pendiente de pago. El paciente debe pagar antes de ser atendido.</p>
+      <div class="modal-actions"><button type="button" class="btn-modal-cancel" (click)="sinPago.set(false)">Entendido</button></div>
+    </div>
+  </div>
+}

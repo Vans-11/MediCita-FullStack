@@ -1,0 +1,27 @@
+<div [class]="pagina()">
+  <app-latido />
+  <aside class="sidebar">
+    <div class="sb-brand"><i class="fas fa-heartbeat"></i><span>MediCita</span></div>
+    <div class="sb-user">
+      <div class="sb-user-name"><i class="fas fa-user-md"></i> Dr(a). <span>{{ sesion()?.apellido }}</span></div>
+      <div class="sb-user-role">{{ sesion()?.especialidad ?? 'Especialidad médica' }}</div>
+    </div>
+    <span class="sb-section">Mi Consultorio</span>
+    <a class="sb-item" routerLink="/medico" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><i class="fas fa-desktop"></i> Mi Escritorio</a>
+    <a class="sb-item" routerLink="citas" routerLinkActive="active"><i class="fas fa-calendar-day"></i> Citas por Atender</a>
+    <a class="sb-item" routerLink="agenda" routerLinkActive="active"><i class="fas fa-clock"></i> Mi Agenda</a>
+    <a class="sb-item" routerLink="turnos" routerLinkActive="active"><i class="fas fa-calendar-plus"></i> Mis Turnos Libres</a>
+    <div class="sb-divider"></div>
+    <span class="sb-section">Atención al Paciente</span>
+    <a class="sb-item" routerLink="pacientes" routerLinkActive="active"><i class="fas fa-users"></i> Mis Pacientes</a>
+    <a class="sb-item" routerLink="historiales" routerLinkActive="active"><i class="fas fa-notes-medical"></i> Historiales Clínicos</a>
+    <div class="sb-divider"></div>
+    <span class="sb-section">Mi Cuenta</span>
+    <a class="sb-item" routerLink="reconocimientos" routerLinkActive="active"><i class="fas fa-heart"></i> Mis Reconocimientos</a>
+    <a class="sb-item" routerLink="ajustes" routerLinkActive="active"><i class="fas fa-cog"></i> Ajustes Médico</a>
+    <div class="sb-logout">
+      <button type="button" class="btn-logout" (click)="salir()"><i class="fas fa-sign-out-alt"></i> Salir del turno</button>
+    </div>
+  </aside>
+  <router-outlet />
+</div>

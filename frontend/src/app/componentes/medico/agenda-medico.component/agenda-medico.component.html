@@ -1,0 +1,51 @@
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1><i class="fas fa-clock"></i> Mi Agenda</h1>
+      <p>Dr(a). {{ sesion()?.nombre }} {{ sesion()?.apellido }} — citas atendidas, canceladas y ausentes</p>
+    </div>
+    
+  </div>
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="section-title"><i class="fas fa-clipboard-list"></i> Historial de atención del médico</div>
+  <div class="agenda-filter-box">
+    <div class="search-wrap">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Buscar por paciente, motivo o estado..." [value]="texto()" (input)="texto.set($any($event.target).value)">
+    </div>
+    <select (change)="estado.set($any($event.target).value)">
+      <option value="">Todos los estados</option>
+      <option value="ATENDIDA">Atendida</option>
+      <option value="CANCELADA">Cancelada</option>
+      <option value="AUSENTE">Ausente</option>
+    </select>
+    <select (change)="orden.set($any($event.target).value)">
+      <option value="recientes">Más recientes primero</option>
+      <option value="antiguas">Más antiguas primero</option>
+    </select>
+  </div>
+  <div class="agenda-grid">
+    @for (c of filtradas(); track c.id) {
+      <div class="agenda-card">
+        <div class="agenda-header">
+          <h3><i class="fas fa-user-injured"></i> {{ c.paciente }}</h3>
+          <span [class]="'badge ' + (c.estado === 'ATENDIDA' ? 'badge-green' : c.estado === 'AUSENTE' ? 'badge-gray' : 'badge-red')">{{ c.estado }}</span>
+        </div>
+        <div class="agenda-info">
+          <p><i class="fas fa-calendar"></i> <b>Fecha:</b> {{ c.fecha | date: 'dd/MM/yyyy' }}</p>
+          <p><i class="fas fa-clock"></i> <b>Horario:</b> {{ c.horaInicio.slice(0, 5) }} - {{ c.horaFin.slice(0, 5) }}</p>
+          <p><i class="fas fa-comment-medical"></i> <b>Motivo:</b> {{ c.motivo }}</p>
+        </div>
+      </div>
+    }
+  </div>
+  @if (filtradas().length === 0) {
+    <div class="empty-card">
+      <div class="empty-icon"><i class="fas fa-folder-open"></i></div>
+      <h3>Sin registros en agenda</h3>
+      <p>No hay citas atendidas o canceladas que mostrar.</p>
+      <a routerLink="/medico" class="btn-back"><i class="fas fa-arrow-left"></i> Volver al panel</a>
+    </div>
+  }
+</main>

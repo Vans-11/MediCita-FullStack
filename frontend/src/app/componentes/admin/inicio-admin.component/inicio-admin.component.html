@@ -1,0 +1,92 @@
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1><i class="fas fa-tachometer-alt"></i> Panel de Administración</h1>
+      <p>Bienvenido, {{ sesion()?.nombre }} — Gestión global de la clínica MediCita</p>
+    </div>
+  </div>
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+      <div>
+        <div class="stat-value">{{ datos()?.pacientes ?? 0 }}</div>
+        <div class="stat-label">Pacientes registrados</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green"><i class="fas fa-user-md"></i></div>
+      <div>
+        <div class="stat-value">{{ datos()?.medicos ?? 0 }}</div>
+        <div class="stat-label">Médicos en staff</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon purple"><i class="fas fa-stethoscope"></i></div>
+      <div>
+        <div class="stat-value">{{ datos()?.especialidades ?? 0 }}</div>
+        <div class="stat-label">Especialidades</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon yellow"><i class="fas fa-money-bill-wave"></i></div>
+      <div>
+        <div class="stat-value">S/ {{ datos()?.ingresos ?? 0 | number: '1.2-2' }}</div>
+        <div class="stat-label">Ingresos totales</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title"><i class="fas fa-bolt"></i> Módulos Rápidos</div>
+  <div class="actions-grid">
+    <div class="action-card teal">
+      <h3><i class="fas fa-chart-pie"></i> Reportes</h3>
+      <p>Visualiza el rendimiento financiero y operativo de la clínica.</p>
+      <a routerLink="reportes" class="btn-action btn-teal">Ver Métricas</a>
+    </div>
+    <div class="action-card blue">
+      <h3><i class="fas fa-clock"></i> Horarios</h3>
+      <p>Genera turnos masivos de atención para el staff médico.</p>
+      <a routerLink="horarios" class="btn-action btn-blue">Gestionar Turnos</a>
+    </div>
+    <div class="action-card purple">
+      <h3><i class="fas fa-stethoscope"></i> Especialidades</h3>
+      <p>Crear o dar de baja áreas médicas de la clínica.</p>
+      <a routerLink="especialidades" class="btn-action btn-purple">Gestionar Áreas</a>
+    </div>
+    <div class="action-card green">
+      <h3><i class="fas fa-user-md"></i> Médicos</h3>
+      <p>Registrar nuevos doctores y asignarles su CMP y Especialidad.</p>
+      <a routerLink="medicos" class="btn-action btn-green">Gestionar Staff</a>
+    </div>
+    <div class="action-card orange">
+      <h3><i class="fas fa-calendar-check"></i> Citas Globales</h3>
+      <p>Revisar y auditar el estado de todas las reservas del sistema.</p>
+      <a routerLink="citas" class="btn-action btn-orange">Auditar Citas</a>
+    </div>
+    <div class="action-card red">
+      <h3><i class="fas fa-key"></i> Seguridad</h3>
+      <p>Actualizar la contraseña de tu cuenta administrativa.</p>
+      <button type="button" class="btn-action btn-red" (click)="panel.set(true)">Cambiar contraseña</button>
+    </div>
+  </div>
+
+  @if (panel()) {
+    <div class="password-panel" style="display: block">
+      <h3><i class="fas fa-lock"></i> Cambiar contraseña</h3>
+      <p>Ingresa tu nueva contraseña para proteger el acceso al sistema.</p>
+      <form (ngSubmit)="cambiar()" ngNativeValidate>
+        <div class="password-grid">
+          <div class="form-group"><label>Nueva contraseña</label><input type="password" name="nueva" [(ngModel)]="nueva" minlength="8" required></div>
+          <div class="form-group"><label>Confirmar contraseña</label><input type="password" name="confirmar" [(ngModel)]="confirmar" required></div>
+        </div>
+        <div class="password-actions">
+          <button type="submit" class="btn-action btn-red"><i class="fas fa-save"></i> Guardar</button>
+          <button type="button" class="btn-action btn-cancel-pass" (click)="panel.set(false)">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  }
+</main>

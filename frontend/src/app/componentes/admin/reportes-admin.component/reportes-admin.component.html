@@ -1,0 +1,59 @@
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1><i class="fas fa-chart-pie"></i> Reportes y Farmacia</h1>
+      <p>Estadísticas y Rankings de la Clínica</p>
+    </div>
+    <a routerLink="/admin" class="btn-back"><i class="fas fa-arrow-left"></i> Volver</a>
+  </div>
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="grid-rankings">
+    <div class="rank-card" style="border-top: 4px solid #3b82f6">
+      <h3><i class="fas fa-stethoscope"></i> Top Especialidades (Demanda)</h3>
+      @for (item of datos()?.especialidades; track $index; let i = $index) {
+        <div class="rank-item">
+          <span class="rank-name"><div class="badge-pos" >{{ i + 1 }}</div> <span>{{ item.nombre }}</span></span>
+          <span class="rank-val" >{{ item.valor }}</span>
+        </div>
+      } @empty {
+        <div style="color:#888; text-align:center; padding:10px">Sin datos suficientes.</div>
+      }
+    </div>
+    <div class="rank-card" style="border-top: 4px solid #10b981">
+      <h3><i class="fas fa-user-md"></i> Médicos más solicitados</h3>
+      @for (item of datos()?.medicos; track $index; let i = $index) {
+        <div class="rank-item">
+          <span class="rank-name"><div class="badge-pos" style="background:#10b981">{{ i + 1 }}</div> <span>{{ item.nombre }}</span></span>
+          <span class="rank-val" style="color:#b6d7ff; background:#1e1e2d; border-color:#3b3b54">{{ item.valor }}</span>
+        </div>
+      } @empty {
+        <div style="color:#888; text-align:center; padding:10px">Sin datos suficientes.</div>
+      }
+    </div>
+    <div class="rank-card" style="border-top: 4px solid #14b8a6">
+      <h3><i class="fas fa-hand-holding-heart"></i> Médicos mejor valorados (Donaciones)</h3>
+      @for (item of datos()?.donaciones; track $index; let i = $index) {
+        <div class="rank-item">
+          <span class="rank-name"><div class="badge-pos" style="background:#14b8a6">{{ i + 1 }}</div> <span>{{ item.nombre }}</span></span>
+          <span class="rank-val" style="color:#eab308; background:#332b14; border-color:#facc15">{{ item.valor }}</span>
+        </div>
+      } @empty {
+        <div style="color:#888; text-align:center; padding:10px">Sin datos suficientes.</div>
+      }
+    </div>
+    <div class="rank-card farmacia-card">
+      <h3><i class="fas fa-pills"></i> Gestión de Farmacia (Top 10 Medicamentos Recetados)</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px">
+        @for (item of datos()?.medicamentos; track item.nombre) {
+          <div class="rank-item" style="background:#151521; padding:10px 15px; border-radius:8px; border:1px solid #2b2b40">
+            <span class="rank-name"><i class="fas fa-capsules" style="color:#f59e0b"></i> <span>{{ item.nombre }}</span></span>
+            <span class="rank-val" style="color:#fff; background:#2b2b40; border:none">{{ item.valor }}</span>
+          </div>
+        } @empty {
+          <div style="color:#888; text-align:center; padding:20px">No hay medicamentos recetados aún.</div>
+        }
+      </div>
+    </div>
+  </div>
+</main>

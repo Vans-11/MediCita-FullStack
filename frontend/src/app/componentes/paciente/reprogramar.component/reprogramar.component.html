@@ -1,0 +1,29 @@
+<div class="pg-v-reservar">
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="fade-in">
+    <div class="rc-section-title" style="color:#3b82f6; margin-bottom:5px"><i class="fas fa-sync-alt"></i> Reprogramar Cita Pendiente</div>
+    <p style="color:#888; margin-bottom:20px">Selecciona un nuevo horario disponible con tu médico. El motivo de tu consulta original se mantendrá.</p>
+    <div class="rc-grid">
+      @for (h of horarios(); track h.id) {
+      <div class="rc-card" style="border-top:4px solid #3b82f6">
+        <div class="rc-card-header">
+          <span class="rc-especialidad">{{ h.especialidad }}</span>
+          <span class="rc-fecha"><i class="fas fa-calendar-day"></i> {{ h.fecha | date: 'dd/MM/yyyy' }}</span>
+        </div>
+        <div class="rc-card-body">
+          <h4>Dr(a). {{ h.medico }}</h4>
+          <div class="rc-time"><i class="fas fa-clock"></i> {{ h.horaInicio.slice(0, 5) }} - {{ h.horaFin.slice(0, 5) }}</div>
+          <button type="button" class="rc-btn" style="background-color:#3b82f6" (click)="elegir(h.id)"><i class="fas fa-check-circle"></i> Elegir este horario</button>
+        </div>
+      </div>
+      }
+    </div>
+    @if (cargado() && horarios().length === 0) {
+      <div style="background:#1e1e2d; padding:20px; border-radius:10px; color:#fca5a5; text-align:center; border:1px solid #ef4444">
+        Este médico no tiene más horarios disponibles. Puedes cancelar la cita e intentar con otro especialista.
+        <br><br><a class="rc-btn" routerLink="/paciente/citas">Volver a Mis Citas</a>
+      </div>
+    }
+  </div>
+</div>

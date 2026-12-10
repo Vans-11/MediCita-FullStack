@@ -1,0 +1,25 @@
+<div class="pg-v-listado">
+  @if (aviso()) { <div class="aviso ok">{{ aviso() }}</div> }
+  @if (error()) { <div class="aviso mal">{{ error() }}</div> }
+  <div class="fade-in">
+    <div class="hs-section-title"><i class="fas fa-credit-card"></i> Mis Pagos Pendientes</div>
+    <div class="hs-card">
+      <table class="hs-table">
+        <thead><tr><th>Fecha de Cita</th><th>Especialidad</th><th>Médico</th><th>Monto</th><th>Acción</th></tr></thead>
+        <tbody>
+          @for (c of pendientes(); track c.id) {
+            <tr>
+              <td>{{ c.fecha | date: 'dd/MM/yyyy' }} {{ c.horaInicio.slice(0, 5) }}</td>
+              <td>{{ c.especialidad }}</td>
+              <td><i class="fas fa-user-md hs-icon-md"></i> Dr(a). {{ c.medico }}</td>
+              <td><strong style="color:#10b981">S/ {{ monto() | number: '1.2-2' }}</strong></td>
+              <td><a [routerLink]="['/paciente/citas', c.id, 'pago']" class="btn-detalles"><i class="fas fa-money-bill-wave"></i> Pagar</a></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="hs-empty"><i class="fas fa-check-circle"></i><br>No tienes pagos pendientes. ¡Estás al día!</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

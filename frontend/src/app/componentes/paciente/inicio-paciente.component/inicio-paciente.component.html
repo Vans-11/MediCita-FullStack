@@ -1,0 +1,47 @@
+<div class="section-title"><i class="fas fa-location-arrow"></i> ¿Qué deseas hacer hoy?</div>
+<div class="actions-grid">
+    <div class="action-card blue">
+      <h3><i class="fas fa-calendar-plus"></i> Reservar Cita</h3>
+      <p>Busca disponibilidad por especialidad o médico y asegura tu turno.</p>
+      <a routerLink="reservar" class="btn-action btn-blue">Nueva Reserva</a>
+    </div>
+    <div class="action-card teal">
+      <h3><i class="fas fa-credit-card"></i> Pagar Consulta</h3>
+      <p>Abona el costo de tus citas pendientes de forma segura.</p>
+      <a routerLink="pagos" class="btn-action btn-teal">Ir a Pagos</a>
+    </div>
+    <div class="action-card purple">
+      <h3><i class="fas fa-notes-medical"></i> Mi Historial</h3>
+      <p>Revisa los diagnósticos y recomendaciones de atenciones pasadas.</p>
+      <a routerLink="historial" class="btn-action btn-purple">Ver Historial</a>
+    </div>
+    <div class="action-card yellow">
+      <h3><i class="fas fa-hand-holding-heart"></i> Apoya a la Clínica</h3>
+      <p>Realiza una donación voluntaria para tu médico favorito.</p>
+      <a routerLink="donar" class="btn-action btn-yellow">Hacer Donación</a>
+    </div>
+</div>
+
+<div class="section-title" style="margin-top: 2rem"><i class="fas fa-star"></i> Mis Médicos de Confianza</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:15px; margin-bottom:2rem">
+  @for (m of medicos(); track m.idUsuario) {
+    <div style="background:#1e1e2d; border:1px solid #2b2b40; border-radius:12px; padding:1.5rem; display:flex; align-items:center; gap:15px">
+      <div style="width:50px; height:50px; background:#3b82f6; border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:1.5rem; color:white">
+        <i class="fas fa-user-md"></i>
+      </div>
+      <div>
+        <h4 style="font-size:1rem; color:#fff; margin-bottom:3px">Dr(a). {{ m.nombre }}</h4>
+        <p style="font-size:.8rem; color:#888; margin-bottom:5px">{{ m.especialidad }}</p>
+        <span style="font-size:.75rem; background:#151521; color:#10b981; padding:3px 8px; border-radius:4px; border:1px solid #1a3a2a">{{ m.atenciones }} atenciones contigo</span>
+      </div>
+      <a class="btn-action btn-teal" [routerLink]="['donar']" [queryParams]="{ medico: m.idUsuario }" title="Agradecer con donación"
+         style="margin-left:auto; padding:10px; min-width:auto; width:40px; height:40px; display:flex; align-items:center; justify-content:center">
+        <i class="fas fa-gift"></i>
+      </a>
+    </div>
+  } @empty {
+    <div style="grid-column:1/-1; background:#1e1e2d; padding:20px; border-radius:10px; color:#888; text-align:center; border:1px dashed #2b2b40">
+      Aún no tienes atenciones finalizadas. Tus médicos favoritos aparecerán aquí.
+    </div>
+  }
+</div>
